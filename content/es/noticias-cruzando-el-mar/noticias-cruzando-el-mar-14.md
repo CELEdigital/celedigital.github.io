@@ -13,8 +13,9 @@ programs:
 featured: true
 outputs:
   - html
+  - email
 newsletter_series: noticias-cruzando-el-mar
-newsletter_number: ''
+newsletter_number: '14'
 tagline: ''
 image: /img/europe-500x350-1.jpg
 issues:

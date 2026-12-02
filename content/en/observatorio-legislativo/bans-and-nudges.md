@@ -1,5 +1,6 @@
 ---
-title: "Bans and nudges"
+title: "Children"
+slug: bans-and-nudges
 translationKey: bans-and-nudges
 description: "An inventory of 77 statutes, regulations and bills governing minors' access to digital services."
 summary: "An inventory of 77 statutes, regulations and bills governing minors' access to digital services: who they cover, what they require, and where they stand."

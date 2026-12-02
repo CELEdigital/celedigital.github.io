@@ -1,5 +1,5 @@
 ---
-title: "Prohibiciones e incentivos"
+title: "Niñez"
 translationKey: bans-and-nudges
 description: "Inventario de 77 leyes, reglamentos y proyectos que regulan el acceso de niñas, niños y adolescentes a servicios digitales."
 summary: "Inventario de 77 leyes, reglamentos y proyectos que regulan el acceso de niñas, niños y adolescentes a servicios digitales: a quién alcanzan, qué obligan a hacer y en qué estado están."

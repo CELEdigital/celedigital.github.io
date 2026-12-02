@@ -31,7 +31,7 @@
 {{/* Prohibiciones e incentivos is a standalone page, not an inline panel: it
      carries its own filters and a 380 KB dataset, so it does not belong inside
      the hub's accordion. Linked only when the page exists in this language. */}}
-{{ $bansLabel := cond $isES "Prohibiciones e incentivos" "Bans and nudges" }}
+{{ $bansLabel := cond $isES "Niñez" "Children" }}
 {{ $bansPath := cond $isES (printf "/%s/prohibiciones-e-incentivos" .Section) (printf "/%s/bans-and-nudges" .Section) }}
 {{ $bansPage := .Site.GetPage $bansPath }}
 {{ $defaultMetodologiaURL := cond $isES (printf "%smetodologia/" .RelPermalink) (printf "%smethodology/" .RelPermalink) }}

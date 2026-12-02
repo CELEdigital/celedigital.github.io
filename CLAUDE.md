@@ -227,7 +227,15 @@ CMS — ninguno de los dos es el dominio del sitio, y tocarlos rompe el login de
 admin.
 
 
-### 11. Prohibiciones e incentivos: mapa de bloques
+### 11. Niñez / Children (antes «Prohibiciones e incentivos»): mapa de bloques
+
+**Nombre visible: «Niñez» / «Children»** (dic. 2026). Sólo cambió lo que se lee
+—`title` de las dos páginas, `$bansLabel` en `observatory-hub.html` y la etiqueta
+del bloque en `static/admin/index.html`—. Las URLs, los archivos y los
+identificadores (`bans-nudges`, `bn_*`) siguen igual. En EN la URL sale del
+título, así que la página lleva `slug: bans-and-nudges`: sin eso pasa a
+`/children/` y se rompen los links que ya circulan.
+
 El bloque (`layouts/partials/bans-nudges.html` + `static/data/bans-nudges.js` +
 `assets/css/components/bans-nudges.css`) tiene un treemap **debajo de los
 filtros**, entre la franja de distribución y la lista. Un control «Agrupar por»

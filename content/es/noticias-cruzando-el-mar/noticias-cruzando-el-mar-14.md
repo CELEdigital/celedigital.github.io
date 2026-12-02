@@ -13,6 +13,7 @@ programs:
 featured: true
 outputs:
   - html
+  - email
 newsletter_series: noticias-cruzando-el-mar
 newsletter_number: ''
 tagline: ''

@@ -28,7 +28,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2              # need the previous commit for the diff
+          fetch-depth: 0              # full history: a push with several commits needs BEFORE, not just HEAD~1
 
       - name: Set up Python
         uses: actions/setup-python@v5

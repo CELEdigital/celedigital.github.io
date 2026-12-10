@@ -5,8 +5,8 @@ slug: javier-pallero
 draft: false
 author_type: alumni
 weight: 2
-role: Senior Researcher
-organization: CELE
+role: Investigador independiente. 
+organization: 
 location: ''
 photo: /img/javier-pallero.jpg
 bio_short: Codirector de una iniciativa de investigación pionera que mapea el panorama regulatorio de la inteligencia artificial en América Latina desde un enfoque de derechos humanos

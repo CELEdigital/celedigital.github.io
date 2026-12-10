@@ -114,7 +114,11 @@ def translate_post(metadata: dict, content: str):
     try:
         import deepl
 
-        translator = deepl.Translator(key)
+        # deepl 2.0 (Dec 2026) removed deepl.Translator; DeepLClient replaces it
+        # with the same translate_text() and exists since 1.21. Keep the fallback
+        # so an older pinned version still works.
+        client_cls = getattr(deepl, "DeepLClient", None) or deepl.Translator
+        translator = client_cls(key)
 
         # Gather translatable strings into one batch: the whitelisted metadata
         # values (non-empty strings) followed by the body.

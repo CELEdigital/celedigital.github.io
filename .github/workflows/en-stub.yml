@@ -36,7 +36,9 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install --upgrade deepl python-frontmatter
+        # Pinned to one major version: deepl 2.0 removed deepl.Translator and
+        # every translation silently fell back to an untranslated draft.
+        run: pip install "deepl>=1.21,<3" python-frontmatter
 
       - name: Translate new ES posts into EN
         env:

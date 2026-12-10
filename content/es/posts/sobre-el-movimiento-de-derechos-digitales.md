@@ -1,6 +1,6 @@
 ---
 translationKey: 'movDDestado'
-title: 'El movimiento de derechos digitales y su encrucijada'
+title: 'El movimiento de derechos digitales y su encrucijada en América Latina'
 slug: el-movimiento-de-derechos-digitales-y-su-encrucijada
 date: 2026-11-24
 description: 'Algunas reflexiones de Javier Pallero luego del Taller del CELE. ¿Por qué el movimiento de derechos digitales siempre parece estar a la defensiva? ¿Qué implica el "giro pesimista" hacia la teconlogía? ¿Qué podemos hacer respecto de todo esto?'

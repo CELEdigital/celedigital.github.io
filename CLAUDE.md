@@ -467,7 +467,14 @@ con encabezado de hub, un `h1` «Mapeo temático» y un mapa de cajas interactiv
 - **Links en hubs de tema: `hub_links`.** Es un front matter nuevo de
   `section-hub.html`: lista de `{label, url}` que se dibuja como la barra del
   Observatorio (`observatory-links`). Cada link aparece sólo si la página existe
-  en ese idioma: en EN no hay link hasta que se escriba la traducción.
+  en ese idioma.
+- **Versión EN:** `content/en/temas/regulacion-y-tecnologia/ai-and-freedom-of-expression.md`,
+  con `url: /en/topics/regulation-and-technology/ai-and-freedom-of-expression/`.
+  La URL va explícita porque el hub EN también la lleva; sin eso saldría bajo
+  `/en/temas/…`. Comparte `translationKey` con la ES. Las etiquetas EN están en
+  el mismo YAML (`titulo_en`, `nombre_en`); si falta una, se muestra la española.
+  La única frase que arma el JS («se conecta con» / «is linked to») viene en
+  `data-txt-conecta`.
 
 ---
 
@@ -497,5 +504,4 @@ _(actualizar a medida que se completen)_
 - [ ] Traducir "Objetivos legítimos" al EN (`content/en/observatorio-legislativo/legitimate-aims.md`).
 - [ ] Decidir dónde van los 9 valores de objetivo legítimo sin mapear (ver sección 5).
 - [ ] Limpiar en los CSV los valores de `¿Limita o promueve el discurso?` que no son Limita/Promueve (`SI`, `NO`, `**`).
-- [ ] Traducir «Inteligencia Artificial y Libertad de Expresión» al EN (página + `titulo_en` en `data/mapa_ia.yaml` + `hub_links` en el `_index.md` EN).
 - [ ] Decidir si `objetivos_drilldown` debería contar los objetivos secundarios (`--all-objetivos`).

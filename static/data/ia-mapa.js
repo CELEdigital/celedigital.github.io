@@ -19,6 +19,8 @@
     const svg = mapa.querySelector("[data-ia-lineas]");
     const estado = mapa.querySelector("[data-ia-estado]");
     if (!lienzo || !svg) return;
+    // Frase del estado en el idioma de la página (la pone el partial).
+    const conecta = mapa.dataset.txtConecta || " se conecta con: ";
 
     const nodos = new Map();
     mapa.querySelectorAll("[data-node]").forEach((el) => nodos.set(el.dataset.node, el));
@@ -67,7 +69,7 @@
         estado.replaceChildren();
         const fuerte = document.createElement("strong");
         fuerte.textContent = sel.etiqueta;
-        estado.append(fuerte, sel.tipo === "nodo" ? " se conecta con: " : ": ", sel.lista.map(titulo).join(" · "));
+        estado.append(fuerte, sel.tipo === "nodo" ? conecta : ": ", sel.lista.map(titulo).join(" · "));
       }
       dibujar();
     }

@@ -5,4 +5,7 @@ section_key: "temas/regulacion-y-tecnologia"
 translationKey: "regulation"
 image: "/ilustrations/regulacion-y-tecnologia.png"
 url: "/en/topics/regulation-and-technology/"
+hub_links:
+  - label: "Artificial Intelligence and Freedom of Expression"
+    url: "/temas/regulacion-y-tecnologia/ai-and-freedom-of-expression"
 ---

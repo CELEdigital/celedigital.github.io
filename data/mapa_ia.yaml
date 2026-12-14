@@ -7,160 +7,190 @@
 # - Los `id` tienen que ser únicos en todo el archivo: las conexiones los usan.
 # - `conexiones[].nodos` admite ids de temas o de subtemas (un subtema = la caja
 #   entera; así se dibuja «Anonimato» ↔ todo el bloque «Vigilancia», como en el PDF).
+# - Cada etiqueta lleva su versión EN (`titulo_en`, `nombre_en`); si falta, la
+#   página EN usa la española.
 # - Lo dibuja layouts/partials/ia-mapa.html; la interacción, static/data/ia-mapa.js.
 
 ejes:
   - id: emitir
     titulo: "Emitir información e ideas"
+    titulo_en: "Imparting information and ideas"
     color: "#c8103f"
     subtemas:
       - id: generacion
         titulo: "Generación de contenido"
+        titulo_en: "Content generation"
         temas:
-          - { id: produccion-autonoma, titulo: "Producción autónoma y semi autónoma de contenidos" }
-          - { id: deepfakes, titulo: "Medios sintéticos (Deepfakes)" }
-          - { id: etiquetado, titulo: "Etiquetado de contenido generado por IA" }
-          - { id: produccion-asistiva, titulo: "Producción asistiva para el ejercicio de la libertad de expresión (accesibilidad)" }
-          - { id: sesgos-pensamiento, titulo: "Sesgos y libertad de pensamiento" }
+          - { id: produccion-autonoma, titulo: "Producción autónoma y semi autónoma de contenidos", titulo_en: "Autonomous and semi-autonomous content production" }
+          - { id: deepfakes, titulo: "Medios sintéticos (Deepfakes)", titulo_en: "Synthetic media (deepfakes)" }
+          - { id: etiquetado, titulo: "Etiquetado de contenido generado por IA", titulo_en: "Labeling of AI-generated content" }
+          - { id: produccion-asistiva, titulo: "Producción asistiva para el ejercicio de la libertad de expresión (accesibilidad)", titulo_en: "Assistive production for the exercise of freedom of expression (accessibility)" }
+          - { id: sesgos-pensamiento, titulo: "Sesgos y libertad de pensamiento", titulo_en: "Bias and freedom of thought" }
           - id: restricciones-tecnicas
             titulo: "Restricciones técnicas a la generación de contenido"
+            titulo_en: "Technical restrictions on content generation"
             temas:
-              - { id: representatividad, titulo: "Representatividad, diversidad y exclusión cultural" }
-              - { id: refusals, titulo: "Refusals, guardrails, alignment, safety layers, moderación del output" }
+              - { id: representatividad, titulo: "Representatividad, diversidad y exclusión cultural", titulo_en: "Representativeness, diversity and cultural exclusion" }
+              - { id: refusals, titulo: "Refusals, guardrails, alignment, safety layers, moderación del output", titulo_en: "Refusals, guardrails, alignment, safety layers, output moderation" }
       - id: autoria
         titulo: "Autoría / Atribución"
+        titulo_en: "Authorship / Attribution"
         temas:
-          - { id: ia-speech, titulo: "IA speech" }
-          - { id: responsabilidad, titulo: "Régimen de responsabilidad" }
-          - { id: copyright, titulo: "Copyright" }
-          - { id: anonimato, titulo: "Anonimato" }
+          - { id: ia-speech, titulo: "IA speech", titulo_en: "AI speech" }
+          - { id: responsabilidad, titulo: "Régimen de responsabilidad", titulo_en: "Liability regime" }
+          - { id: copyright, titulo: "Copyright", titulo_en: "Copyright" }
+          - { id: anonimato, titulo: "Anonimato", titulo_en: "Anonymity" }
 
   - id: buscar
     titulo: "Buscar y recibir información"
+    titulo_en: "Seeking and receiving information"
     color: "#2f66c9"
     subtemas:
       - id: acceso
         titulo: "Acceso a la información"
+        titulo_en: "Access to information"
         temas:
-          - { id: motores-busqueda, titulo: "Motores de búsqueda e integración de IA" }
-          - { id: respuestas-sinteticas, titulo: "Respuestas sintéticas versus acceso a las fuentes originales" }
-          - { id: agentes-conversacionales, titulo: "Agentes conversacionales como intermediarios del acceso a la información" }
+          - { id: motores-busqueda, titulo: "Motores de búsqueda e integración de IA", titulo_en: "Search engines and AI integration" }
+          - { id: respuestas-sinteticas, titulo: "Respuestas sintéticas versus acceso a las fuentes originales", titulo_en: "Synthetic answers versus access to original sources" }
+          - { id: agentes-conversacionales, titulo: "Agentes conversacionales como intermediarios del acceso a la información", titulo_en: "Conversational agents as intermediaries of access to information" }
       - id: curacion
         titulo: "Curación y priorización de la información"
+        titulo_en: "Curation and prioritization of information"
         temas:
-          - { id: curacion-recomendacion, titulo: "Sistemas de recomendación" }
-          - { id: personalizacion, titulo: "Personalización" }
-          - { id: curacion-optimizacion, titulo: "Optimización algorítmica de contenidos" }
+          - { id: curacion-recomendacion, titulo: "Sistemas de recomendación", titulo_en: "Recommender systems" }
+          - { id: personalizacion, titulo: "Personalización", titulo_en: "Personalization" }
+          - { id: curacion-optimizacion, titulo: "Optimización algorítmica de contenidos", titulo_en: "Algorithmic content optimization" }
       - id: calidad
         titulo: "Calidad y confiabilidad de la información"
+        titulo_en: "Quality and reliability of information"
         temas:
-          - { id: diversidad-fuentes, titulo: "Diversidad, pluralismo y sesgos de selección de las fuentes" }
-          - { id: clasificacion-fuentes, titulo: "Clasificación, evaluación y jerarquización automatizada de fuentes" }
-          - { id: explicabilidad-respuestas, titulo: "Explicabilidad y trazabilidad de las respuestas" }
-          - { id: exactitud, titulo: "Exactitud de las respuestas" }
-          - { id: transparencia-origen, titulo: "Transparencia sobre el origen de la información" }
+          - { id: diversidad-fuentes, titulo: "Diversidad, pluralismo y sesgos de selección de las fuentes", titulo_en: "Diversity, pluralism and source-selection bias" }
+          - { id: clasificacion-fuentes, titulo: "Clasificación, evaluación y jerarquización automatizada de fuentes", titulo_en: "Automated classification, assessment and ranking of sources" }
+          - { id: explicabilidad-respuestas, titulo: "Explicabilidad y trazabilidad de las respuestas", titulo_en: "Explainability and traceability of answers" }
+          - { id: exactitud, titulo: "Exactitud de las respuestas", titulo_en: "Accuracy of answers" }
+          - { id: transparencia-origen, titulo: "Transparencia sobre el origen de la información", titulo_en: "Transparency about the origin of information" }
 
   - id: circulacion
     titulo: "Circulación e intermediación del discurso"
+    titulo_en: "Circulation and intermediation of speech"
     color: "#12814a"
     subtemas:
       - id: moderacion
         titulo: "Moderación de contenidos"
+        titulo_en: "Content moderation"
         temas:
-          - { id: moderacion-automatizada, titulo: "Moderación automatizada" }
-          - { id: shadow-banning, titulo: "Shadow banning" }
-          - { id: fact-checking, titulo: "Fact-checking asistido por IA" }
-          - { id: censura-algoritmica, titulo: "Censura algorítmica" }
-          - { id: desmonetizacion, titulo: "(Des)Monetización" }
-          - { id: priorizacion, titulo: "Priorización y despriorización de contenidos" }
-          - { id: moderacion-recomendacion, titulo: "Sistemas de recomendación" }
-          - { id: moderacion-optimizacion, titulo: "Optimización algorítmica" }
+          - { id: moderacion-automatizada, titulo: "Moderación automatizada", titulo_en: "Automated moderation" }
+          - { id: shadow-banning, titulo: "Shadow banning", titulo_en: "Shadow banning" }
+          - { id: fact-checking, titulo: "Fact-checking asistido por IA", titulo_en: "AI-assisted fact-checking" }
+          - { id: censura-algoritmica, titulo: "Censura algorítmica", titulo_en: "Algorithmic censorship" }
+          - { id: desmonetizacion, titulo: "(Des)Monetización", titulo_en: "(De)monetization" }
+          - { id: priorizacion, titulo: "Priorización y despriorización de contenidos", titulo_en: "Content prioritization and deprioritization" }
+          - { id: moderacion-recomendacion, titulo: "Sistemas de recomendación", titulo_en: "Recommender systems" }
+          - { id: moderacion-optimizacion, titulo: "Optimización algorítmica", titulo_en: "Algorithmic optimization" }
       - id: plataformizacion
         titulo: "Plataformización y gobernanza del entorno informativo"
+        titulo_en: "Platformization and governance of the information environment"
         temas:
           - id: gobernanza
             titulo: "Gobernanza y rendición de cuentas"
+            titulo_en: "Governance and accountability"
             temas:
-              - { id: diligencia, titulo: "Obligaciones de diligencia" }
-              - { id: transparencia-algoritmica, titulo: "Transparencia algorítmica" }
-              - { id: explicacion-decisiones, titulo: "Explicación de decisiones" }
-              - { id: apelacion, titulo: "Sistemas de apelación" }
-              - { id: auditorias, titulo: "Auditorías y supervisión" }
+              - { id: diligencia, titulo: "Obligaciones de diligencia", titulo_en: "Due diligence obligations" }
+              - { id: transparencia-algoritmica, titulo: "Transparencia algorítmica", titulo_en: "Algorithmic transparency" }
+              - { id: explicacion-decisiones, titulo: "Explicación de decisiones", titulo_en: "Explanation of decisions" }
+              - { id: apelacion, titulo: "Sistemas de apelación", titulo_en: "Appeal mechanisms" }
+              - { id: auditorias, titulo: "Auditorías y supervisión", titulo_en: "Audits and oversight" }
           - id: mercado
             titulo: "Estructura del mercado"
+            titulo_en: "Market structure"
             temas:
-              - { id: concentracion, titulo: "Concentración del mercado" }
-              - { id: integracion-vertical, titulo: "Integración vertical" }
-              - { id: interoperabilidad, titulo: "Interoperabilidad" }
-              - { id: dependencia-infraestructura, titulo: "Dependencia de infraestructura" }
+              - { id: concentracion, titulo: "Concentración del mercado", titulo_en: "Market concentration" }
+              - { id: integracion-vertical, titulo: "Integración vertical", titulo_en: "Vertical integration" }
+              - { id: interoperabilidad, titulo: "Interoperabilidad", titulo_en: "Interoperability" }
+              - { id: dependencia-infraestructura, titulo: "Dependencia de infraestructura", titulo_en: "Infrastructure dependence" }
 
   - id: intervenciones
     titulo: "Intervenciones estatales y condiciones para el ejercicio de la libertad de expresión"
+    titulo_en: "State interventions and conditions for the exercise of freedom of expression"
     color: "#6a2c96"
     subtemas:
       - id: vigilancia
         titulo: "Vigilancia"
+        titulo_en: "Surveillance"
         temas:
-          - { id: vigilancia-algoritmica, titulo: "Vigilancia algorítmica" }
-          - { id: reconocimiento-facial, titulo: "Reconocimiento facial" }
-          - { id: reconocimiento-biometrico, titulo: "Reconocimiento biométrico" }
-          - { id: identificacion-protestas, titulo: "Identificación en protestas" }
-          - { id: monitoreo-redes, titulo: "Monitoreo automatizado de redes sociales" }
-          - { id: osint, titulo: "OSINT automatizado" }
-          - { id: predictive-policing, titulo: "Predictive policing" }
+          - { id: vigilancia-algoritmica, titulo: "Vigilancia algorítmica", titulo_en: "Algorithmic surveillance" }
+          - { id: reconocimiento-facial, titulo: "Reconocimiento facial", titulo_en: "Facial recognition" }
+          - { id: reconocimiento-biometrico, titulo: "Reconocimiento biométrico", titulo_en: "Biometric recognition" }
+          - { id: identificacion-protestas, titulo: "Identificación en protestas", titulo_en: "Identification of protesters" }
+          - { id: monitoreo-redes, titulo: "Monitoreo automatizado de redes sociales", titulo_en: "Automated social media monitoring" }
+          - { id: osint, titulo: "OSINT automatizado", titulo_en: "Automated OSINT" }
+          - { id: predictive-policing, titulo: "Predictive policing", titulo_en: "Predictive policing" }
       - id: restricciones-estatales
         titulo: "Restricciones estatales al discurso asistidas por IA"
+        titulo_en: "AI-assisted state restrictions on speech"
         temas:
-          - { id: remocion-obligatoria, titulo: "Remoción obligatoria de contenidos asistida por IA" }
-          - { id: ordenes-bloqueo, titulo: "Órdenes de bloqueo asistidas por sistemas automatizados" }
-          - { id: filtrado-obligatorio, titulo: "Filtrado obligatorio automatizado" }
-          - { id: monitoreo-preventivo, titulo: "Monitoreo preventivo mediante IA" }
-          - { id: obligaciones-plataformas, titulo: "Obligaciones impuestas a plataformas sobre uso de IA" }
+          - { id: remocion-obligatoria, titulo: "Remoción obligatoria de contenidos asistida por IA", titulo_en: "AI-assisted mandatory content removal" }
+          - { id: ordenes-bloqueo, titulo: "Órdenes de bloqueo asistidas por sistemas automatizados", titulo_en: "Blocking orders assisted by automated systems" }
+          - { id: filtrado-obligatorio, titulo: "Filtrado obligatorio automatizado", titulo_en: "Mandatory automated filtering" }
+          - { id: monitoreo-preventivo, titulo: "Monitoreo preventivo mediante IA", titulo_en: "Preventive AI monitoring" }
+          - { id: obligaciones-plataformas, titulo: "Obligaciones impuestas a plataformas sobre uso de IA", titulo_en: "Obligations imposed on platforms regarding AI use" }
       - id: perfilamiento
         titulo: "Perfilamiento y toma de decisiones automatizadas"
+        titulo_en: "Profiling and automated decision-making"
         temas:
-          - { id: sistemas-riesgo, titulo: "Sistemas de riesgo" }
-          - { id: listas-vigilancia, titulo: "Listas de vigilancia" }
-          - { id: clasificacion-personas, titulo: "Clasificación automatizada de personas" }
-          - { id: discriminacion, titulo: "Discriminación algorítmica" }
+          - { id: sistemas-riesgo, titulo: "Sistemas de riesgo", titulo_en: "Risk-scoring systems" }
+          - { id: listas-vigilancia, titulo: "Listas de vigilancia", titulo_en: "Watchlists" }
+          - { id: clasificacion-personas, titulo: "Clasificación automatizada de personas", titulo_en: "Automated classification of people" }
+          - { id: discriminacion, titulo: "Discriminación algorítmica", titulo_en: "Algorithmic discrimination" }
       - id: administracion
         titulo: "IA en la administración pública"
+        titulo_en: "AI in public administration"
         temas:
-          - { id: uso-autoridades, titulo: "Uso de IA por autoridades" }
-          - { id: decisiones-administrativas, titulo: "Automatización de decisiones administrativas" }
-          - { id: administracion-transparencia, titulo: "Transparencia" }
-          - { id: administracion-explicabilidad, titulo: "Explicabilidad" }
+          - { id: uso-autoridades, titulo: "Uso de IA por autoridades", titulo_en: "Use of AI by authorities" }
+          - { id: decisiones-administrativas, titulo: "Automatización de decisiones administrativas", titulo_en: "Automation of administrative decisions" }
+          - { id: administracion-transparencia, titulo: "Transparencia", titulo_en: "Transparency" }
+          - { id: administracion-explicabilidad, titulo: "Explicabilidad", titulo_en: "Explainability" }
 
 # Las diez conexiones punteadas del PDF. El orden de `nodos` es el orden en que
 # se encadenan los conectores cuando se elige la conexión desde la leyenda.
 conexiones:
   - id: responsabilidad-salidas
     nombre: "Responsabilidad por lo que genera la IA"
+    nombre_en: "Liability for AI outputs"
     nodos: [etiquetado, refusals, responsabilidad, obligaciones-plataformas]
   - id: sesgos
     nombre: "Sesgos y diversidad"
+    nombre_en: "Bias and diversity"
     nodos: [sesgos-pensamiento, representatividad, diversidad-fuentes]
   - id: transparencia
     nombre: "Transparencia"
+    nombre_en: "Transparency"
     nodos: [transparencia-origen, transparencia-algoritmica, administracion-transparencia]
   - id: explicabilidad
     nombre: "Explicabilidad"
+    nombre_en: "Explainability"
     nodos: [explicabilidad-respuestas, explicacion-decisiones, administracion-explicabilidad]
   - id: anonimato-vigilancia
     nombre: "Anonimato y vigilancia"
+    nombre_en: "Anonymity and surveillance"
     nodos: [anonimato, vigilancia]
   - id: remocion-automatizada
     nombre: "Remoción automatizada"
+    nombre_en: "Automated removal"
     nodos: [moderacion-automatizada, fact-checking, remocion-obligatoria, ordenes-bloqueo, filtrado-obligatorio]
   - id: intermediarios
     nombre: "IA como intermediaria"
+    nombre_en: "AI as intermediary"
     nodos: [agentes-conversacionales, uso-autoridades]
   - id: recomendacion
     nombre: "Sistemas de recomendación"
+    nombre_en: "Recommender systems"
     nodos: [curacion-recomendacion, moderacion-recomendacion]
   - id: optimizacion
     nombre: "Optimización algorítmica"
+    nombre_en: "Algorithmic optimization"
     nodos: [curacion-optimizacion, moderacion-optimizacion]
   - id: jerarquizacion
     nombre: "Jerarquización de contenidos"
+    nombre_en: "Content ranking"
     nodos: [clasificacion-fuentes, priorizacion]

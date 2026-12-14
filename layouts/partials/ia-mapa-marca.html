@@ -1,0 +1,4 @@
+{{/* Marca de un nodo conectado: cuántos temas de otras cajas se le vinculan.
+     El número es visual; el lector de pantalla oye la frase. */}}
+{{ $n := .n | default 0 }}
+<span class="ia-mapa__marca" aria-hidden="true">{{ $n }}</span><span class="ia-mapa__sr">{{ if .isES }} ({{ $n }} {{ cond (eq $n 1) "conexión" "conexiones" }}){{ else }} ({{ $n }} {{ cond (eq $n 1) "link" "links" }}){{ end }}</span>

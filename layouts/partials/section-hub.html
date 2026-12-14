@@ -51,6 +51,29 @@
     {{ end }}
   </header>
 
+  {{/* ── Optional links bar to standalone pages (same look as the Observatorio's
+       Metodología / Objetivos links). `hub_links` is a list of {label, url};
+       an entry is drawn only if its page exists in this language, so the EN hub
+       stays clean until the translation is written. ── */}}
+  {{ with .Params.hub_links }}
+    {{ $hubLinks := slice }}
+    {{ range . }}
+      {{ $label := index . "label" }}
+      {{ with site.GetPage (index . "url") }}
+        {{ $hubLinks = $hubLinks | append (dict "href" .RelPermalink "label" ($label | default .Title)) }}
+      {{ end }}
+    {{ end }}
+    {{ with $hubLinks }}
+      <div class="observatory-links section-hub__links">
+        {{ range . }}
+          <h3 class="observatory-links__item">
+            <a href="{{ .href }}">{{ .label }}</a>
+          </h3>
+        {{ end }}
+      </div>
+    {{ end }}
+  {{ end }}
+
   {{/* ── Optional subsection panel (e.g. Noticias cruzando el mar in Gobernanza) ── */}}
   {{ with .Params.subsection_label }}
     {{/* By default the subsection lists the pages physically in this section.

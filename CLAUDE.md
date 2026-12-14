@@ -440,6 +440,35 @@ avif), en orden alfabético: numerar los archivos con ceros (`01-`, `02-`…).
   (~1600px de ancho).
 - En el CMS es el bloque «Galería de imágenes».
 
+### 15. «Inteligencia Artificial y Libertad de Expresión» (Regulación y tecnología)
+Página suelta `content/es/temas/regulacion-y-tecnologia/ia-y-libertad-de-expresion.md`
+con encabezado de hub, un `h1` «Mapeo temático» y un mapa de cajas interactivo.
+
+- **Se enruta con `layout: ia-mapa`** → `layouts/_default/ia-mapa.html`. No pasa
+  por `single.html`. No tiene `placements`, así que no aparece en los bloques del
+  hub.
+- **Los datos están en `data/mapa_ia.yaml`**: ejes > subtemas > temas (con un
+  cuarto nivel opcional) + `conexiones`. Salen de `static/files/mapa.pdf`, leídos
+  de los **vectores** del PDF (texto y líneas punteadas, con PyMuPDF), no a ojo.
+  Son 10 conexiones. Una conexión puede apuntar a un subtema entero (`vigilancia`),
+  como en el PDF. Si el PDF cambia, se actualiza el YAML; los ids tienen que ser
+  únicos.
+- **Partials:** `ia-mapa.html` arma el índice inverso nodo → conexiones;
+  `ia-mapa-tema.html` es recursivo; `ia-mapa-marca.html` dibuja el número de
+  temas vinculados. Sin JS se lee como listas anidadas.
+- **JS:** `static/data/ia-mapa.js`. Un clic resalta y dibuja conectores SVG; un
+  chip de la leyenda resalta la conexión entera; hover = vista previa; Esc o un
+  clic en el fondo limpian. El `ResizeObserver` rehace los conectores. Debajo de
+  600px no hay conectores.
+- **CSS:** `assets/css/components/ia-mapa.css`. Trampa ya pisada: el `:not()` de
+  la regla que apaga cuenta en la especificidad, así que las reglas que
+  re-encienden repiten `.ia-mapa__tema…:not(…)`. Se apagan hojas y títulos, nunca
+  cajas, porque un hijo no puede volver a opacidad 1 dentro de un padre apagado.
+- **Links en hubs de tema: `hub_links`.** Es un front matter nuevo de
+  `section-hub.html`: lista de `{label, url}` que se dibuja como la barra del
+  Observatorio (`observatory-links`). Cada link aparece sólo si la página existe
+  en ese idioma: en EN no hay link hasta que se escriba la traducción.
+
 ---
 
 ## Convenciones importantes
@@ -468,4 +497,5 @@ _(actualizar a medida que se completen)_
 - [ ] Traducir "Objetivos legítimos" al EN (`content/en/observatorio-legislativo/legitimate-aims.md`).
 - [ ] Decidir dónde van los 9 valores de objetivo legítimo sin mapear (ver sección 5).
 - [ ] Limpiar en los CSV los valores de `¿Limita o promueve el discurso?` que no son Limita/Promueve (`SI`, `NO`, `**`).
+- [ ] Traducir «Inteligencia Artificial y Libertad de Expresión» al EN (página + `titulo_en` en `data/mapa_ia.yaml` + `hub_links` en el `_index.md` EN).
 - [ ] Decidir si `objetivos_drilldown` debería contar los objetivos secundarios (`--all-objetivos`).

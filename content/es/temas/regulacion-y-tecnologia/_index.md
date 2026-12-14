@@ -4,4 +4,7 @@ description: 'Desde su aparición, internet fue una tecnología disruptiva que m
 section_key: "temas/regulacion-y-tecnologia"
 translationKey: "regulation"
 image: "/ilustrations/regulacion-y-tecnologia.png"
+hub_links:
+  - label: "Inteligencia Artificial y Libertad de Expresión"
+    url: "/temas/regulacion-y-tecnologia/ia-y-libertad-de-expresion"
 ---

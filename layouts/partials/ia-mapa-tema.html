@@ -1,0 +1,25 @@
+{{/* Un tema del mapeo IA. Recursivo: si el tema trae `temas` propios (cuarto
+     nivel del PDF) se dibuja como caja con título y sus hijos adentro. */}}
+{{ $tema := .tema }}
+{{ $indice := .indice }}
+{{ $pares := .pares }}
+{{ $isES := .isES }}
+{{ $con := index $indice $tema.id }}
+{{ if $tema.temas }}
+  <li class="ia-mapa__tema ia-mapa__tema--grupo">
+    <span class="ia-mapa__grupo-titulo">{{ $tema.titulo }}</span>
+    <ul class="ia-mapa__temas">
+      {{ range $tema.temas }}
+        {{ partial "ia-mapa-tema.html" (dict "tema" . "indice" $indice "pares" $pares "isES" $isES) }}
+      {{ end }}
+    </ul>
+  </li>
+{{ else if $con }}
+  <li class="ia-mapa__tema ia-mapa__nodo" data-node="{{ $tema.id }}" data-conexiones="{{ delimit $con " " }}">
+    <button type="button" class="ia-mapa__boton" data-ia-titulo="{{ $tema.titulo }}">
+      {{ $tema.titulo }}{{ partial "ia-mapa-marca.html" (dict "n" (index $pares $tema.id) "isES" $isES) }}
+    </button>
+  </li>
+{{ else }}
+  <li class="ia-mapa__tema">{{ $tema.titulo }}</li>
+{{ end }}

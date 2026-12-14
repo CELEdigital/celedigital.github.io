@@ -1,0 +1,392 @@
+/* ── Página «Inteligencia Artificial y Libertad de Expresión» ──────────
+   layouts/_default/ia-mapa.html + partials/ia-mapa*.html + data/ia-mapa.js.
+   Encabezado de hub; el cuerpo se pone su propio padding lateral porque
+   main.container lo pierde cuando hay .section-hub__header (igual que
+   page-hub y el hub del Taller). */
+
+.ia-pagina__volver {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--cele);
+  text-decoration: none;
+}
+
+.ia-pagina__volver::before {
+  content: "← ";
+}
+
+.ia-pagina__volver:hover,
+.ia-pagina__volver:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.ia-pagina__cuerpo {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.ia-pagina__seccion {
+  position: relative;
+  margin: 0;
+  padding-bottom: 1rem;
+}
+
+.ia-pagina__seccion::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--cele);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+
+.ia-pagina__texto {
+  max-width: 62rem;
+}
+
+@media (min-width: 901px) and (max-width: 1330px) {
+  .ia-pagina .section-hub__header {
+    padding-inline: calc(50vw - 50% + 1.5rem);
+  }
+
+  .ia-pagina__cuerpo {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .ia-pagina__cuerpo {
+    padding-inline: 1.25rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .ia-pagina__cuerpo {
+    padding-inline: 1rem;
+  }
+}
+
+/* Links del hub de tema (section-hub.html, `hub_links`): misma barra que la
+   del Observatorio, separada del header como los paneles de abajo. */
+.section-hub__links {
+  padding: 0 1rem;
+}
+
+@media (max-width: 600px) {
+  .section-hub__links {
+    padding: 0 0.75rem;
+  }
+}
+
+/* ── El mapa ─────────────────────────────────────────────────────────── */
+
+.ia-mapa,
+.ia-mapa * {
+  box-sizing: border-box;
+}
+
+.ia-mapa {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.ia-mapa__leyenda {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ia-mapa__leyenda-titulo {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--neutral-600);
+}
+
+.ia-mapa__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ia-mapa__chip {
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--cele);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cele);
+  cursor: pointer;
+}
+
+.ia-mapa__chip:hover,
+.ia-mapa__chip:focus-visible {
+  background: #fbeceb;
+}
+
+.ia-mapa__chip[aria-pressed="true"] {
+  background: var(--cele);
+  color: #fff;
+}
+
+.ia-mapa__ayuda,
+.ia-mapa__estado {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--neutral-600);
+}
+
+.ia-mapa__estado:empty {
+  display: none;
+}
+
+.ia-mapa__estado {
+  color: var(--text-dark);
+}
+
+.ia-mapa__estado strong {
+  color: var(--cele);
+}
+
+/* El lienzo es la referencia de posición del SVG de los conectores. */
+.ia-mapa__lienzo {
+  position: relative;
+}
+
+.ia-mapa__lineas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ia-mapa__linea {
+  fill: none;
+  stroke: var(--cele);
+  stroke-width: 1.75;
+  stroke-dasharray: 4 3;
+  stroke-linecap: round;
+}
+
+.ia-mapa__punta {
+  fill: var(--cele);
+}
+
+.ia-mapa__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem 1.5rem;
+  align-items: start;
+}
+
+.ia-mapa__eje {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ia-mapa__eje-titulo {
+  margin: 0;
+  min-height: 4.4em;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.7rem 0.8rem;
+  background: var(--eje-color);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.ia-mapa__subtema {
+  border: 2px solid var(--eje-color);
+  background: #fff;
+  padding: 0.6rem;
+  transition: opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ia-mapa__subtema-titulo {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--eje-color);
+}
+
+.ia-mapa__temas {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ia-mapa__tema {
+  margin: 0;
+  padding: 0.4rem 0.55rem;
+  background: color-mix(in srgb, var(--eje-color) 7%, #fff);
+  font-size: 0.86rem;
+  line-height: 1.3;
+  color: var(--text-dark);
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+/* Cuarto nivel: caja dentro de la caja. */
+.ia-mapa__tema--grupo {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--eje-color) 45%, #fff);
+  padding: 0.45rem;
+}
+
+.ia-mapa__grupo-titulo {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  color: var(--eje-color);
+}
+
+/* Nodos conectados: el tema entero es el botón. */
+.ia-mapa__tema.ia-mapa__nodo {
+  padding: 0;
+}
+
+.ia-mapa__boton {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.4rem 0.55rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ia-mapa__subtema-titulo .ia-mapa__boton {
+  padding: 0;
+  font-weight: 700;
+}
+
+.ia-mapa__tema.ia-mapa__nodo:hover,
+.ia-mapa__tema.ia-mapa__nodo:focus-within {
+  background: color-mix(in srgb, var(--eje-color) 16%, #fff);
+}
+
+.ia-mapa__boton:focus-visible {
+  outline: 2px solid var(--cele);
+  outline-offset: 2px;
+}
+
+.ia-mapa__marca {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  border: 1.5px dashed var(--cele);
+  color: var(--cele);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ia-mapa__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Estados (los pone ia-mapa.js) ─────────────────────────────────────
+   --foco: hay algo elegido; se apaga todo lo que no está en juego.
+   --previa: hover sin selección; resalta sin apagar. */
+
+/* Se apagan las hojas y los títulos, nunca las cajas contenedoras: si se
+   apagara la caja, la opacidad del hijo resaltado no podría volver a 1.
+   Ojo con la especificidad: el :not() cuenta, así que las reglas de abajo
+   repiten .ia-mapa__tema para ganarle. */
+.ia-mapa--foco .ia-mapa__tema:not(.ia-mapa__tema--grupo),
+.ia-mapa--foco .ia-mapa__subtema-titulo,
+.ia-mapa--foco .ia-mapa__grupo-titulo {
+  opacity: 0.32;
+}
+
+.ia-mapa--foco .ia-mapa__tema.is-activo:not(.ia-mapa__tema--grupo),
+.ia-mapa--foco .ia-mapa__tema.is-vinculado:not(.ia-mapa__tema--grupo),
+.ia-mapa--foco .ia-mapa__subtema.is-activo .ia-mapa__tema:not(.ia-mapa__tema--grupo),
+.ia-mapa--foco .ia-mapa__subtema.is-vinculado .ia-mapa__tema:not(.ia-mapa__tema--grupo),
+.ia-mapa--foco .ia-mapa__subtema.is-activo .ia-mapa__subtema-titulo,
+.ia-mapa--foco .ia-mapa__subtema.is-vinculado .ia-mapa__subtema-titulo {
+  opacity: 1;
+}
+
+.ia-mapa__tema.is-activo,
+.ia-mapa__tema.is-vinculado {
+  background: color-mix(in srgb, var(--cele-yellow) 55%, #fff);
+  box-shadow: inset 0 0 0 2px var(--cele);
+}
+
+.ia-mapa__tema.is-vinculado {
+  box-shadow: inset 0 0 0 1.5px var(--cele);
+}
+
+.ia-mapa__subtema.is-activo,
+.ia-mapa__subtema.is-vinculado {
+  box-shadow: 0 0 0 3px var(--cele);
+}
+
+.ia-mapa--previa .ia-mapa__tema.is-vinculado {
+  background: color-mix(in srgb, var(--cele-yellow) 35%, #fff);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+
+@media (max-width: 1000px) {
+  .ia-mapa__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .ia-mapa__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ia-mapa__eje-titulo {
+    min-height: 0;
+  }
+
+  /* En una sola columna los conectores cruzarían la pantalla entera: alcanza
+     con el resaltado y la línea «Conectado con». */
+  .ia-mapa__lineas {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ia-mapa__subtema,
+  .ia-mapa__tema {
+    transition: none;
+  }
+}

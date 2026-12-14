@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{/* Página suelta «Inteligencia Artificial y Libertad de Expresión», colgada del
+     tema Regulación y tecnología. Se elige con `layout: ia-mapa` en el front
+     matter, así que no pasa por _default/single.html. Encabezado igual al de los
+     hubs (observatory-hub.html) y debajo el mapeo temático de data/mapa_ia.yaml. */}}
+{{ $isES := eq .Lang "es" }}
+<section class="section-hub ia-pagina">
+  <header class="section-hub__header section-hub__header--split">
+    <div class="section-hub__header-text">
+      {{ with .CurrentSection }}
+        {{ if ne .RelPermalink $.RelPermalink }}
+          <a class="ia-pagina__volver" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ end }}
+      {{ end }}
+      <h1 class="section-hub__title">{{ .Title }}</h1>
+      {{ with .Params.description }}
+        <div class="section-hub__description">
+          {{ . | markdownify }}
+        </div>
+      {{ end }}
+    </div>
+    <div class="section-hub__header-media">
+      {{ with .Params.image }}
+        <img src="{{ . | relURL }}" alt="{{ $.Title }}">
+      {{ else }}
+        <div class="section-hub__image-placeholder"></div>
+      {{ end }}
+    </div>
+  </header>
+
+  <div class="ia-pagina__cuerpo">
+    <h1 class="section-hub__title ia-pagina__seccion">{{ cond $isES "Mapeo temático" "Thematic map" }}</h1>
+    {{ partial "ia-mapa.html" (dict "data" site.Data.mapa_ia "isES" $isES) }}
+
+    {{ with .Content }}
+      <div class="section-content ia-pagina__texto">
+        {{ . }}
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

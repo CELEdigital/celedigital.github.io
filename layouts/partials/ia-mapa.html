@@ -1,0 +1,69 @@
+{{/* Mapeo temático IA y libertad de expresión (data/mapa_ia.yaml).
+     Todo el mapa sale del servidor: sin JS se lee como listas anidadas. El JS
+     (static/data/ia-mapa.js) sólo agrega el resaltado de las conexiones y los
+     conectores punteados.
+
+     Cada nodo conectado lleva `data-node` (su id) y `data-conexiones` (ids de
+     las conexiones a las que pertenece, separados por espacio). El índice
+     inverso nodo → conexiones se arma acá, una sola vez. */}}
+{{ $data := .data }}
+{{ $isES := .isES }}
+{{ $indice := dict }}
+{{ $pares := dict }}
+{{ range $c := $data.conexiones }}
+  {{ range $c.nodos }}
+    {{ $actual := index $indice . | default slice }}
+    {{ $indice = merge $indice (dict . ($actual | append $c.id)) }}
+    {{ $pares = merge $pares (dict . (add (index $pares . | default 0) (sub (len $c.nodos) 1))) }}
+  {{ end }}
+{{ end }}
+{{ with $data }}
+<div class="ia-mapa" data-ia-mapa>
+  <div class="ia-mapa__leyenda">
+    <p class="ia-mapa__leyenda-titulo">{{ cond $isES "Conexiones entre ejes" "Links across axes" }}</p>
+    <ul class="ia-mapa__chips">
+      {{ range .conexiones }}
+        <li>
+          <button type="button" class="ia-mapa__chip" data-conexion="{{ .id }}" data-nodos="{{ delimit .nodos " " }}" aria-pressed="false">
+            {{ .nombre }}
+          </button>
+        </li>
+      {{ end }}
+    </ul>
+    <p class="ia-mapa__ayuda">
+      {{ cond $isES "Las cajas con un número están conectadas con temas de otros ejes: elegí una, o una conexión de la lista, para verlas." "Boxes with a number are linked to issues on other axes: pick one, or a link from the list, to see them." }}
+    </p>
+    <p class="ia-mapa__estado" data-ia-estado aria-live="polite"></p>
+  </div>
+
+  <div class="ia-mapa__lienzo" data-ia-lienzo>
+    <div class="ia-mapa__grid">
+      {{ range $eje := .ejes }}
+        <section class="ia-mapa__eje" style="--eje-color: {{ $eje.color | safeCSS }}" aria-labelledby="ia-eje-{{ $eje.id }}">
+          <h2 class="ia-mapa__eje-titulo" id="ia-eje-{{ $eje.id }}">{{ $eje.titulo }}</h2>
+          {{ range $sub := $eje.subtemas }}
+            {{ $con := index $indice $sub.id }}
+            <div class="ia-mapa__subtema{{ if $con }} ia-mapa__nodo{{ end }}"{{ if $con }} data-node="{{ $sub.id }}" data-conexiones="{{ delimit $con " " }}"{{ end }}>
+              <h3 class="ia-mapa__subtema-titulo">
+                {{ if $con }}
+                  <button type="button" class="ia-mapa__boton" data-ia-titulo="{{ $sub.titulo }}">
+                    {{ $sub.titulo }}{{ partial "ia-mapa-marca.html" (dict "n" (index $pares $sub.id) "isES" $isES) }}
+                  </button>
+                {{ else }}
+                  {{ $sub.titulo }}
+                {{ end }}
+              </h3>
+              <ul class="ia-mapa__temas">
+                {{ range $sub.temas }}
+                  {{ partial "ia-mapa-tema.html" (dict "tema" . "indice" $indice "pares" $pares "isES" $isES) }}
+                {{ end }}
+              </ul>
+            </div>
+          {{ end }}
+        </section>
+      {{ end }}
+    </div>
+    <svg class="ia-mapa__lineas" data-ia-lineas aria-hidden="true" focusable="false"></svg>
+  </div>
+</div>
+{{ end }}

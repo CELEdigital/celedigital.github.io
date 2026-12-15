@@ -29,7 +29,7 @@ Opciones:
 
 En cada corrida se escribe «reportes/Reportes de error AAAA-MM-DD.md»: lo que
 tienen que corregir quienes cargan las planillas (fechas ilegibles, años que
-faltan o no son un año, países vacíos, objetivos fuera de la taxonomía,
+faltan o no son un año, países vacíos o fuera de data/paises.yaml, objetivos fuera de la taxonomía,
 «¿Limita o promueve?» con otro valor, encabezados cambiados, filas caídas), con
 un link a cada celda. Sin descarga no hay números de fila: se identifica cada
 registro por país y número. Con --dry-run no se escribe.
@@ -288,21 +288,25 @@ MAX_DETALLE = 30   # filas listadas por categoría si no se pide --detalle
 
 
 def normalizar_filas(filename: str, encabezado: list, cuerpo: list) -> list:
-    """Copia de las filas con los objetivos ya normalizados (como en el paso 2).
+    """Copia de las filas con objetivos y país ya normalizados (como en el paso 2).
 
     El CSV en disco ya pasó por el paso 2 y lo recién bajado todavía no: sin
-    esto, cada objetivo escrito con otra grafía en la planilla aparecería como
-    una modificación.
+    esto, cada objetivo o país escrito con otra grafía en la planilla aparecería
+    como una modificación.
     """
-    if filename not in COLUMNAS_OBJETIVO:
+    idxs = ([i for i, h in enumerate(encabezado) if "bjetivo" in h]
+            if filename in COLUMNAS_OBJETIVO else [])
+    i_pais = encabezado.index(COLUMNA_PAIS) if COLUMNA_PAIS in encabezado else None
+    if not idxs and i_pais is None:
         return cuerpo
-    idxs = [i for i, h in enumerate(encabezado) if "bjetivo" in h]
     salida = []
     for fila in cuerpo:
         fila = list(fila)
         for i in idxs:
             if i < len(fila) and fila[i].strip():
                 fila[i] = normalizar_objetivo(fila[i])[0]
+        if i_pais is not None and i_pais < len(fila) and fila[i_pais].strip():
+            fila[i_pais] = normalizar_pais(fila[i_pais])[0]
         salida.append(fila)
     return salida
 
@@ -457,6 +461,10 @@ PROBLEMAS = {
     "anio_rango": ("Años fuera de rango",
                    f"El año tiene que estar entre {ANIO_MIN} y el año próximo."),
     "pais_falta": ("Filas sin país", "Completar el país."),
+    "pais_desconocido": ("Países fuera de la lista del Observatorio",
+                         "Escribir el país como figura en la lista de países monitoreados "
+                         "(p. ej. «República Dominicana», «Panamá»). Si es un país nuevo, "
+                         "avisar al equipo del sitio."),
     "objetivo": ("Objetivos legítimos fuera de la taxonomía",
                  "Usar una de las categorías de «Objetivos legítimos» del sitio. "
                  "Si ninguna sirve, avisar al equipo del sitio en vez de inventar una."),
@@ -604,6 +612,8 @@ def revisar_filas(reporte: Reporte, filename: str, encabezado: list, cuerpo: lis
 
         if "País" in idx and not d["País"]:
             anotar("pais_falta", "País", "")
+        elif "País" in idx and not normalizar_pais(d["País"], filename)[1]:
+            anotar("pais_desconocido", "País", d["País"])
 
         for i in i_fechas:
             v = celda(i)
@@ -730,8 +740,58 @@ def descargar(dry_run: bool, novedades: dict | None = None,
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# 2. NORMALIZACIÓN DE OBJETIVOS LEGÍTIMOS
+# 2. NORMALIZACIÓN DE PAÍSES Y OBJETIVOS LEGÍTIMOS
 # ─────────────────────────────────────────────────────────────────────────────
+# Los países monitoreados viven en data/paises.yaml, que también leen
+# boletin_desde_doc.py y el build de Hugo. La columna «País» se lleva a la
+# grafía de ese archivo cuando sólo difiere en mayúsculas, tildes o espacios:
+# «Panama» y «Panamá» partirían el país en dos en los gráficos, y el filtro de
+# la tabla (documentation.js) compara strings. Lo que no está en la lista no se
+# toca y se reporta.
+PAISES_YAML = REPO / "data" / "paises.yaml"
+COLUMNA_PAIS = "País"
+ARCHIVO_IA = "ai_clean.csv"
+
+
+def leer_paises() -> tuple[dict[str, str], set[str]]:
+    """({clave: grafía canónica}, {canónicos que sólo valen en IA}).
+
+    Se parsea a mano, como etiquetas.yaml en boletin_desde_doc.py, para no
+    depender de PyYAML.
+    """
+    bloques: list[dict] = []
+    for linea in PAISES_YAML.read_text(encoding="utf-8").splitlines():
+        if not linea.strip() or linea.lstrip().startswith("#"):
+            continue
+        if not linea.startswith(" "):
+            bloques.append({})
+        elif bloques:
+            k, _, v = linea.strip().partition(":")
+            bloques[-1][k.strip()] = v.strip()
+    canon, solo_ia = {}, set()
+    for b in bloques:
+        if not b.get("es"):
+            continue
+        canon[clave(b["es"])] = b["es"]
+        if b.get("solo_ia") == "true":
+            solo_ia.add(b["es"])
+    if not canon:
+        raise SystemExit(f"{PAISES_YAML}: no tiene ningún país")
+    return canon, solo_ia
+
+
+def normalizar_pais(crudo: str, filename: str = ARCHIVO_IA) -> tuple[str, bool]:
+    """(valor normalizado, es un país válido para ese archivo).
+
+    Sin `filename` se acepta cualquier país de la lista (sirve para normalizar);
+    con un CSV de libertad de expresión, los `solo_ia` cuentan como desconocidos.
+    """
+    hit = PAISES.get(clave(crudo))
+    if not hit:
+        return crudo.strip(), False
+    return hit, filename == ARCHIVO_IA or hit not in PAISES_SOLO_IA
+
+
 # Espejo de content/es/observatorio-legislativo/objetivos-legitimos.md.
 # Si se edita ese .md hay que editar esto también.
 TAXONOMIA = {
@@ -822,6 +882,8 @@ def plegar(s: str) -> str:
 
 # clave -> categoría. Las categorías se cargan primero para ganarle a un
 # término homónimo (p. ej. «Seguridad nacional»).
+PAISES, PAISES_SOLO_IA = leer_paises()
+
 BUSQUEDA = {clave(cat): cat for cat in TAXONOMIA}
 for _cat, _terminos in TAXONOMIA.items():
     for _t in _terminos:
@@ -856,6 +918,42 @@ def escribir_csv_crudo(path: pathlib.Path, filas: list[list[str]]) -> None:
     buf = io.StringIO(newline="")
     csv.writer(buf, lineterminator="\r\n").writerows(filas)
     path.write_bytes(buf.getvalue().encode("utf-8"))
+
+
+def normalizar_paises(dry_run: bool) -> None:
+    """Paso 2a: la columna País de los tres CSV, a la grafía de data/paises.yaml."""
+    for filename in NOMBRES_PLANILLA:
+        path = DATA / filename
+        if not path.exists():
+            continue
+        filas = leer_csv_crudo(path)
+        encabezado, cuerpo = filas[0], filas[1:]
+        if COLUMNA_PAIS not in encabezado:
+            print(f"  {filename}: no tiene columna «{COLUMNA_PAIS}»")
+            continue
+        i = encabezado.index(COLUMNA_PAIS)
+        cambios = 0
+        for fila in cuerpo:
+            if i < len(fila) and fila[i].strip():
+                nuevo = normalizar_pais(fila[i])[0]
+                if nuevo != fila[i]:
+                    fila[i] = nuevo
+                    cambios += 1
+        # Sólo se escribe si cambió algo: ai_clean.csv no pasa por el paso de
+        # objetivos y así no se lo reescribe en cada corrida.
+        if cambios and not dry_run:
+            escribir_csv_crudo(path, filas)
+        print(f"  {filename}: {cambios} países reescritos")
+
+
+def paises_sin_filas() -> list[str]:
+    """Países monitoreados sin ninguna fila en proyectos ni en leyes."""
+    presentes = set()
+    for filename in COLUMNAS_OBJETIVO:
+        path = DATA / filename
+        if path.exists():
+            presentes |= {(d.get(COLUMNA_PAIS) or "").strip() for d in leer_dicts(filename)}
+    return [p for p in PAISES.values() if p not in PAISES_SOLO_IA and p not in presentes]
 
 
 def normalizar(dry_run: bool) -> collections.Counter:
@@ -1143,7 +1241,8 @@ def main(argv=None) -> int:
         informar_reporte(reporte, args.reportes, args.dry_run)
         return 0
 
-    print("\n2/3 Normalizando objetivos legítimos")
+    print("\n2/3 Normalizando países y objetivos legítimos")
+    normalizar_paises(args.dry_run)
     normalizar(args.dry_run)
 
     print("\n3/3 Generando los JSON de los gráficos")
@@ -1153,6 +1252,11 @@ def main(argv=None) -> int:
         print("\nObjetivos sin lugar en la taxonomía (quedaron tal cual):")
         for v, n in sin_mapear.most_common():
             print(f"  {n:3d}  {v}")
+
+    faltan = paises_sin_filas()
+    if faltan:
+        print(f"\nPaíses monitoreados todavía sin filas en proyectos ni leyes "
+              f"({len(faltan)}): {', '.join(faltan)}")
 
     if not args.sin_descarga:
         informar_novedades(novedades, args.detalle)

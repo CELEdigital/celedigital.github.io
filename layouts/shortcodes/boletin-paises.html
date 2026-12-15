@@ -21,7 +21,7 @@ marcado. La variante para email está en boletin-paises.email.html.
 {{- else -}}
 
 <section class="boletin-paises">
-  {{- /* Índice de saltos: con nueve países la lista se vuelve larga y quien
+  {{- /* Índice de saltos: con una docena de países la lista se vuelve larga y quien
          busca un país concreto no debería tener que barrerla entera. */ -}}
   {{- if gt (len $paises) 3 }}
   <nav class="boletin-indice" aria-label="{{ cond $isES "Ir a un país" "Jump to a country" }}">

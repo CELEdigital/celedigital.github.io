@@ -179,6 +179,7 @@ que conviene tener presente acá:
 - `scripts/boletin_desde_doc.py` convierte el documento de Drive del mes al
   `.md`. Reporta lo que no pudo resolver y lo marca con `TODO`; el resultado hay
   que leerlo antes de publicar.
+- Los países que reconoce el script salen de `data/paises.yaml` (ver sección 16).
 
 **Los 61 boletines viejos (feb 2021 – feb 2026) también están en este formato**
 (ES y EN; los EN son copia en castellano). Venían de WordPress con un bloque
@@ -476,6 +477,108 @@ con encabezado de hub, un `h1` «Mapeo temático» y un mapa de cajas interactiv
   La única frase que arma el JS («se conecta con» / «is linked to») viene en
   `data-txt-conecta`.
 
+### 16. Países monitoreados: `data/paises.yaml`
+Desde noviembre de 2026, con IPANDETEC, el Observatorio sigue **16 países**: los
+9 originales más Costa Rica, Cuba, El Salvador, Honduras, Nicaragua, Panamá y
+República Dominicana. Los datos de los nuevos se cargan en **las mismas pestañas
+de la planilla**. Gráficos, tablas, tarjetas y `observatorio-mes` toman los países
+de los CSV, así que no hubo que tocar JS ni partials para que aparezcan.
+
+`data/paises.yaml` es la lista única (`es` = grafía canónica de la planilla, `en`,
+y `solo_ia: true` para Bolivia, que existe en `ai_clean.csv` pero no se monitorea
+en proyectos/leyes ni en los boletines). La leen:
+- **`actualizar_observatorio.py`**: el paso 2 lleva la columna `País` a la grafía
+  canónica cuando sólo difiere en mayúsculas, tildes o espacios («Panama» →
+  «Panamá»). Sin eso el país queda partido en dos en los gráficos y el filtro de la
+  tabla, que compara strings, no lo encuentra. También en `normalizar_filas()`, para
+  que las novedades no marquen cambios falsos. Lo que no está en la lista se reporta
+  como `pais_desconocido`. Al final de cada corrida imprime los países monitoreados
+  que todavía no tienen filas: sirve para ver cuándo empieza a entrar la carga nueva.
+- **`boletin_desde_doc.py`**: reconoce los `## PAÍS` del documento. Un H2 entre
+  países que no está en la lista **se reporta y se descarta**. Antes sus bullets se
+  pegaban en silencio al país anterior: pasó con Cuba, Panamá y RD en noviembre de
+  2026.
+- **`boletin-entradas.html`**: `warnf` si un boletín usa un `pais` que no está.
+
+El `select` de país del CMS (`static/admin/config.yml`) es una **copia a mano**,
+porque el CMS no puede leer `data/`. Un país nuevo va en los dos lados.
+
+`objetivos_drilldown.json` colorea por país: pasó de `tableau10` a `tableau20`,
+porque con más de 10 países los colores se repetían. El script no toca el
+`scheme`. Los sunburst ya usaban `tableau20`.
+
+Los países sin novedades en el mes se nombran en una frase del editorial, no como
+bloques vacíos.
+
+### 17. Header con elementos de palermo.edu/cele
+De https://www.palermo.edu/cele/ se tomaron la franja negra, los dos logos, la
+tipografía y el comportamiento de los menús. **El fondo del header sigue siendo el
+rojo del sitio** (`var(--cele)`), a pedido. Los menús son los de este sitio.
+- **Franja negra** (`partials/header-topbar.html`): va **arriba de todo**, antes de
+  la franja roja de redes (`social-icons-section.html`), en `baseof.html`. Tiene
+  email y teléfono, que salen de `[params]` en `config.toml` (`contact_email`,
+  `contact_phone`, `contact_phone_tel`). Debajo de 1070px no se muestra, como en la
+  UP.
+- **Logos**: `static/img/logo_up.svg` (enlaza a `up_url`) y, al lado, el logo
+  actual del CELE (`params.logo` = `img/logo_cele.svg`). **No** el
+  `logo-cele-v26.jpg` de la página de la UP. Las letras del SVG de la UP son
+  **huecos**: sobre rojo se verían rojas, por eso `.site-logo--up img` lleva fondo
+  blanco. El logo del CELE es blanco sobre rojo, así que se funde con el header,
+  como antes. Alto: 110px, 92px en escritorio angosto y 62px en móvil; el header deja más padding abajo (1,5rem) que arriba.
+- **Menú de primer nivel**: Hind, blanco, sin mayúsculas. El hover es **el del
+  sitio viejo**: recuadro blanco con texto rojo (`var(--cele)`), también en el ítem
+  abierto. **Sin subrayado**, decidido (se probó y se descartó). Como ya
+  no hay `text-transform: uppercase`, los nombres del menú ES en `config.toml` van
+  con mayúscula inicial («Temas», «Observatorio legislativo»).
+- **Desplegables y panel móvil, como en la UP**: blancos, con filete rojo arriba,
+  separadores `#eee`, texto `#444` y hover con fondo `#eaeaea` y texto rojo
+  `#cb1a20`. El panel lateral móvil también es blanco.
+- **Búsqueda**: una lupa al final del menú despliega el campo. Mismo
+  `<form action=/posts/ ?q=>` que antes. Sin JS (`html.no-js`) el campo se ve
+  siempre; en el panel móvil también.
+- **No se copiaron** los botones «Inscripción» / «Más información» (admisión de la
+  UP) ni el Google Translate (el sitio tiene ES/EN propios).
+- **Hind** está autoalojada en `static/fonts/Hind-*-latin.woff2` (SIL OFL, sólo el
+  subconjunto latino) con `@font-face` propio. Es la **única** fuente del sitio con
+  `@font-face`: Inter, Jost y Source Sans se nombran en el CSS pero no se cargan, y
+  el navegador cae a lo que tenga instalado.
+- CSS: `assets/css/components/site-header.css`. Las reglas viejas del header se
+  sacaron de `layout.css`. El JS de los desplegables y del panel móvil no cambió;
+  `observatory-hub.js` mide `.site-header` en vivo para el offset del scroll.
+
+
+### 18. Footer: réplica del de palermo.edu/cele
+`layouts/partials/footer.html` + `assets/css/components/footer.css` copian el
+`#footer.dark` de https://www.palermo.edu/cele/ con las medidas del original
+(contenedor de 1170px, fondo `#333`, Hind 14px `#ccc`, títulos de 18px en
+mayúsculas, franja inferior `rgba(0,0,0,.2)`). El HTML del footer de la UP **sólo
+aparece si se pide la página con un user agent de navegador**: a un scraper le
+llega sin footer.
+- **Columnas**: Universidad de Palermo (Informes: Av. Córdoba 3501, (5411)
+  4964-4600, informes@palermo.edu) · CELE (de `params.contact_*`) · Secciones ·
+  Solicitar información.
+- **Secciones** apunta a **este sitio**, no a palermo.edu/cele: Facultad de Derecho
+  (UP) + los ítems de primer nivel de `Menus.main` + el hijo «Contacto»/«Contact».
+  Sigue al idioma solo.
+- **Solicitar información** no copia el formulario de admisión de la UP (manda
+  datos personales al sistema de inscripción de la UP). Es un botón al formulario
+  real, `palermo.edu/form_ins.html`. Decidido.
+- **Franja inferior, completa por decisión del usuario**: QR de Data Fiscal (AFIP)
+  de la Fundación UP, con el mismo link `qr.afip.gob.ar/?qr=…` que la UP;
+  Términos/Privacidad de la UP; «Todos los derechos reservados. Fundación
+  Universidad de Palermo.»; Botón de arrepentimiento / Libro de quejas / Defensa
+  del Consumidor (páginas de la UP). Si la UP cambia el QR, hay que copiar el
+  `qr=` nuevo de su footer.
+- **Redes de la UP** (TikTok, Instagram, LinkedIn, YouTube, X, Facebook, WhatsApp
+  de Informes), Facebook incluido. Son los PNG de la UP, en pares gris/blanco
+  (`static/img/up-footer/`): la caja de 56px tiene `overflow: hidden` y el hover
+  sube el par, igual que el original. No se copió el botón flotante «Chateá con
+  Informes» ni el «volver arriba».
+- Los textos de interfaz tienen versión EN; los nombres de los links de defensa
+  del consumidor quedan en castellano, porque son figuras legales argentinas.
+- Se sacó de `layout.css` una regla vieja `.site-footer { opacity: .8 }` que
+  apagaba todo el footer.
+
 ---
 
 ## Convenciones importantes
@@ -486,6 +589,7 @@ con encabezado de hub, un `h1` «Mapeo temático» y un mapa de cajas interactiv
 | Hub de temas | Siempre `hub: temas/SLUG` — con prefijo `temas/` |
 | Bloques disponibles | `destacado`, `ultimas_noticias_analisis`, `publicaciones`, `eventos` |
 | `issues` | Etiquetas temáticas para filtros: `Erosión democrática`, `Plataformas`, `Regulación y tecnología`, `Violencias`. (El antiguo `Empresas y DDHH` se subsumió en `Plataformas`; su tema `temas/empresas-y-derechos-humanos` redirige a `temas/plataformas` vía alias.) |
+| Países | `data/paises.yaml` (16 + Bolivia sólo IA). Copia en el `select` del CMS |
 | `content_type` | Campo de formato del post. Valores usados: `blog`, `mesa`, `boletin` |
 | Etiquetas de boletín | Slugs de `data/etiquetas.yaml` (17). Distintas de «Objetivo legítimo» |
 | CSS de boletines | `assets/css/components/boletin.css` (registrado en `head.html`) |

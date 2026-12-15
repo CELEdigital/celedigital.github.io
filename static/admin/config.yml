@@ -593,6 +593,8 @@ collections:
           entradas se publica igual, diciendo "sin novedades legislativas": que
           se haya mirado y no hubiera nada también es información.
         fields:
+          # Copia de data/paises.yaml (sin los `solo_ia`): el CMS no puede leer
+          # ese archivo. Un país nuevo va en los dos lados.
           - label: "País"
             name: "pais"
             widget: "select"
@@ -601,11 +603,18 @@ collections:
               - "Brasil"
               - "Chile"
               - "Colombia"
+              - "Costa Rica"
+              - "Cuba"
               - "Ecuador"
+              - "El Salvador"
               - "Guatemala"
+              - "Honduras"
               - "México"
+              - "Nicaragua"
+              - "Panamá"
               - "Paraguay"
               - "Perú"
+              - "República Dominicana"
 
           - label: "Entradas"
             name: "entradas"

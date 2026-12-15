@@ -1,12 +1,24 @@
+{{- /* Header con elementos de palermo.edu/cele: logo de la UP + logo del CELE
+       y menús con el comportamiento de los de la UP, sobre el fondo rojo de
+       siempre. La franja negra de contacto está en header-topbar.html, arriba de
+       todo. Los menús, el ES/EN y la búsqueda son los de este sitio. CSS en
+       assets/css/components/site-header.css. */ -}}
+{{- $isES := ne .Site.Language.Lang "en" -}}
 <header class="site-header">
+
   <div class="header-container header-inner">
-    <a class="site-logo" href="{{ .Site.Home.RelPermalink }}">
-      {{ with .Site.Params.logo }}
-        <img src="{{ . | relURL }}" alt="{{ $.Site.Title }}">
-      {{ else }}
-        {{ .Site.Title }}
-      {{ end }}
-    </a>
+    <div class="site-logos">
+      <a class="site-logo site-logo--up" href="{{ .Site.Params.up_url | default "https://www.palermo.edu/" }}">
+        <img src="{{ "img/logo_up.svg" | relURL }}" alt="Universidad de Palermo" width="223" height="223">
+      </a>
+      <a class="site-logo site-logo--cele" href="{{ .Site.Home.RelPermalink }}">
+        {{ with .Site.Params.logo }}
+          <img src="{{ . | relURL }}" alt="{{ $.Site.Title }}">
+        {{ else }}
+          {{ .Site.Title }}
+        {{ end }}
+      </a>
+    </div>
 
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
       <span class="sr-only">Menú</span>
@@ -47,6 +59,24 @@
             </li>
           {{ end }}
         {{ end }}
+        {{- $searchAction := "/posts/" | relLangURL }}
+        {{- $searchLabel := cond $isES "Buscar en el sitio" "Search the site" }}
+        <li class="nav-item nav-item--search">
+          <button class="header-search-toggle" type="button" aria-expanded="false" aria-controls="header-search" data-search-toggle>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13 13l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span class="sr-only">{{ $searchLabel }}</span>
+          </button>
+          <form class="header-search" id="header-search" role="search" action="{{ $searchAction }}" method="get">
+            <svg class="header-search__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13 13l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input type="search" name="q" class="header-search__input" aria-label="{{ $searchLabel }}" placeholder="{{ cond $isES "¿Qué estás buscando?" "What are you looking for?" }}" autocomplete="off">
+          </form>
+        </li>
         <li class="nav-item nav-item--lang">
           <div class="lang-toggle" role="group" aria-label="{{ i18n "language_toggle" }}">
             {{ $current := . }}
@@ -77,23 +107,35 @@
     </nav>
   </div>
 
-  {{ $searchAction := "/posts/" | relLangURL }}
-  {{ $searchLabel := "Buscar en el sitio" }}
-  {{ if eq .Site.Language.Lang "en" }}
-    {{ $searchLabel = "Search the site" }}
-  {{ end }}
-  <div class="header-container header-search-bar">
-    <form class="header-search" role="search" action="{{ $searchAction }}" method="get">
-      <svg class="header-search__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8"/>
-        <path d="M13 13l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-      <input type="search" name="q" class="header-search__input" aria-label="{{ $searchLabel }}" autocomplete="off">
-    </form>
-  </div>
 </header>
 
 <script>
+  (() => {
+    // Lupa: abre y cierra el campo de búsqueda. Sin JS el campo se ve siempre
+    // (el CSS sólo lo oculta bajo html.js).
+    const searchToggle = document.querySelector('[data-search-toggle]');
+    const searchItem = searchToggle?.closest('.nav-item--search');
+    const searchInput = searchItem?.querySelector('.header-search__input');
+    const setSearchOpen = (open) => {
+      if (!searchToggle) return;
+      searchToggle.setAttribute('aria-expanded', String(open));
+      searchItem.classList.toggle('nav-item--search-open', open);
+      if (open) searchInput?.focus();
+    };
+    searchToggle?.addEventListener('click', () => {
+      setSearchOpen(searchToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('click', (event) => {
+      if (searchItem && !searchItem.contains(event.target) && !searchInput?.value) setSearchOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && searchItem?.classList.contains('nav-item--search-open')) {
+        setSearchOpen(false);
+        searchToggle.focus();
+      }
+    });
+  })();
+
   (() => {
     const toggles = document.querySelectorAll('[data-nav-toggle]');
     const menus = document.querySelectorAll('[data-nav-menu]');

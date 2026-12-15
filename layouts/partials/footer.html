@@ -1,41 +1,123 @@
+{{- /* Footer: réplica del de https://www.palermo.edu/cele/ (#footer.dark).
+       Bloque gris de cuatro columnas (Universidad de Palermo, CELE, Secciones,
+       Solicitar información) y franja inferior con el QR de Data Fiscal, los
+       textos legales de la Fundación UP y los íconos de redes de la UP.
+
+       Diferencias decididas con el original:
+       - «Secciones» apunta a las páginas de este sitio (sale del menú principal,
+         así que sigue al idioma), no a palermo.edu/cele.
+       - «Solicitar información» no copia el formulario de admisión de la UP: es
+         un botón al formulario real (palermo.edu/form_ins.html).
+
+       Los íconos y el QR son los de palermo.edu, autoalojados en
+       static/img/up-footer/. Estilos en assets/css/components/footer.css. */ -}}
+{{- $isES := ne .Site.Language.Lang "en" -}}
+{{- $img := "img/up-footer/" -}}
 <footer class="site-footer">
-  <div class="site-footer__inner">
+  <div class="up-footer__wrap">
+    <div class="up-footer__cols">
 
-    <div class="site-footer__cols">
-
-      {{/* ── Law School ── */}}
-      <div class="site-footer__col">
-        <h4 class="site-footer__col-title">Facultad de Derecho</h4>
-        <p class="site-footer__col-body">
-          Mario Bravo 1050<br>
-          Buenos Aires, Argentina
+      <div class="up-footer__col">
+        <h4 class="up-footer__title">Universidad de Palermo</h4>
+        <p>{{ cond $isES "Departamento de Informes e Inscripción" "Admissions and Information Office" }}</p>
+        <p>
+          <svg class="up-footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          Av. Córdoba 3501, Buenos Aires, Argentina
         </p>
-        <a class="site-footer__col-link" href="https://www.up.edu.ar/facultad-de-derecho/" target="_blank" rel="noopener">
-          https://www.palermo.edu/derecho/
-        </a>
+        <p>
+          <svg class="up-footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>
+          <a href="tel:+541149644600">(5411) 4964-4600</a>
+        </p>
+        <p>
+          <svg class="up-footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"/></svg>
+          <a href="mailto:informes@palermo.edu">informes@palermo.edu</a>
+        </p>
       </div>
 
-      {{/* ── CELE ── */}}
-      <div class="site-footer__col">
-        <h4 class="site-footer__col-title">Centro de Estudios en Libertad de Expresión</h4>
-        <p class="site-footer__col-body">
-          cele@up.edu.ar
+      <div class="up-footer__col">
+        <h4 class="up-footer__title">CELE</h4>
+        <p>Centro de Estudios en Libertad de Expresión</p>
+        {{- with .Site.Params.contact_phone }}
+        <p>
+          <svg class="up-footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z"/></svg>
+          <a href="tel:{{ $.Site.Params.contact_phone_tel | default . }}">{{ . }}</a>
         </p>
-        <a class="site-footer__col-link" href="https://www.palermo.edu/cele" target="_blank" rel="noopener">
-          palermo.edu/cele
-        </a>
+        {{- end }}
+        {{- with .Site.Params.contact_email }}
+        <p>
+          <svg class="up-footer__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"/></svg>
+          <a href="mailto:{{ . }}">{{ . }}</a>
+        </p>
+        {{- end }}
+      </div>
+
+      <div class="up-footer__col">
+        <h4 class="up-footer__title">{{ cond $isES "Secciones" "Sections" }}</h4>
+        <ul class="up-footer__links">
+          <li><a href="https://www.palermo.edu/derecho/">{{ cond $isES "Facultad de Derecho" "Faculty of Law" }}</a></li>
+          {{- $contacto := "" }}
+          {{- range .Site.Menus.main }}
+            {{- $href := .URL | relLangURL }}
+            {{- with .Page }}{{ $href = .RelPermalink }}{{ end }}
+            <li><a href="{{ $href }}">{{ .Name }}</a></li>
+            {{- range .Children }}
+              {{- if in (slice "contacto" "contact") (lower .Name) }}{{ $contacto = . }}{{ end }}
+            {{- end }}
+          {{- end }}
+          {{- with $contacto }}
+            {{- $href := .URL | relLangURL }}
+            {{- with .Page }}{{ $href = .RelPermalink }}{{ end }}
+            <li><a href="{{ $href }}">{{ .Name }}</a></li>
+          {{- end }}
+        </ul>
+      </div>
+
+      <div class="up-footer__col up-footer__col--info">
+        <h4 class="up-footer__title">{{ cond $isES "Solicitar información" "Request information" }}</h4>
+        <p>{{ cond $isES "Para recibir información sobre carreras e inscripción, completá el formulario de la Universidad de Palermo." "To receive information about programs and admissions, fill in the Universidad de Palermo form." }}</p>
+        <a class="up-footer__button" href="https://www.palermo.edu/form_ins.html" target="_blank" rel="noopener">{{ cond $isES "Solicitar información" "Request information" }}</a>
       </div>
 
     </div>
-
-    {{/* ── UP logo ── */}}
-    <div class="site-footer__logo">
-      <img src="{{ "logos/logo-UP-con-filete.png" | relURL }}" alt="Universidad de Palermo" class="site-footer__logo-img">
-    </div>
-
   </div>
 
-  <div class="site-footer__bottom">
-    <p class="site-footer__copy">© {{ now.Year }} CELE — Universidad de Palermo. Todos los derechos reservados.</p>
+  <div class="up-footer__bottom">
+    <div class="up-footer__bottom-inner">
+      <div class="up-footer__legal">
+        <a class="up-footer__afip" href="http://qr.afip.gob.ar/?qr=ytPz5_bdiEF3LBoKqjiDJA,," target="_F960AFIPInfo">
+          <img src="{{ (print $img "afip-data-fiscal.jpg") | relURL }}" width="40" height="55" alt="Data Fiscal AFIP" loading="lazy">
+        </a>
+        <div class="up-footer__legal-text">
+          {{ cond $isES "Prohibida la reproducción total o parcial de imágenes y textos." "Total or partial reproduction of images and texts is prohibited." }}<br>
+          <div class="up-footer__legal-links">
+            <a href="https://www.palermo.edu/terminos-condiciones.html">{{ cond $isES "Términos y condiciones." "Terms and conditions." }}</a> /
+            <a href="https://www.palermo.edu/politica-de-privacidad.html">{{ cond $isES "Política de privacidad" "Privacy policy" }}</a>
+          </div>
+          <span class="up-footer__rights">{{ cond $isES "Todos los derechos reservados. Fundación Universidad de Palermo." "All rights reserved. Fundación Universidad de Palermo." }}</span>
+          <div class="up-footer__consumer">
+            <a href="https://www.palermo.edu/boton/arrepentimiento/">Botón de arrepentimiento</a> /
+            <a href="https://www.palermo.edu/boton/libro-de-quejas/">Libro de quejas</a> /
+            <a href="https://buenosaires.gob.ar/guiajuridicagratuita/direccion-general-de-defensa-y-proteccion-del-consumidor" target="_blank" rel="noopener">Defensa del Consumidor</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="up-footer__social">
+        {{- range slice
+              (dict "n" "tiktok" "label" "TikTok" "url" "https://www.tiktok.com/@universidaddepalermo")
+              (dict "n" "instagram" "label" "Instagram" "url" "https://www.instagram.com/universidaddepalermo/")
+              (dict "n" "linkedin" "label" "LinkedIn" "url" "https://www.linkedin.com/school/universidad-de-palermo/")
+              (dict "n" "youtube" "label" "YouTube" "url" "https://www.youtube.com/upvideochannel")
+              (dict "n" "twitter" "label" "X" "url" "https://x.com/udepalermo")
+              (dict "n" "facebook" "label" "Facebook" "url" "https://www.facebook.com/universidaddepalermo")
+              (dict "n" "whatsapp" "label" "WhatsApp" "url" "https://wa.me/5491138325424?text=Hola%20Universidad%20de%20Palermo!%20Quisiera%20consultarles%20sobre")
+        }}
+        <a class="up-footer__social-icon" href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .label }} (Universidad de Palermo)">
+          <img src="{{ (print $img .n ".png") | relURL }}" width="54" height="55" alt="" loading="lazy">
+          <img src="{{ (print $img .n "2.png") | relURL }}" width="54" height="55" alt="" loading="lazy">
+        </a>
+        {{- end }}
+      </div>
+    </div>
   </div>
 </footer>

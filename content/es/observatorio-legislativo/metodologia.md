@@ -20,4 +20,6 @@ Tanto el artículo de Argentina como el regional estuvieron a cargo del CELE. Se
 
 # Ámbito geográfico
 
-Los países analizados fueron seleccionados según su representatividad a nivel regional. En 2017 el análisis estuvo enfocado en Argentina, Perú, Ecuador y México. Mientras que en 2018 se incluyeron Chile, Guatemala, Colombia y Paraguay. Desde entonces, los nueve países son objeto de constante seguimiento. 
+Los países analizados fueron seleccionados según su representatividad a nivel regional. En 2017 el análisis estuvo enfocado en Argentina, Perú, Ecuador y México. Mientras que en 2018 se incluyeron Chile, Guatemala, Colombia y Paraguay. Desde entonces, los nueve países son objeto de constante seguimiento.
+
+En noviembre de 2026, con la colaboración de IPANDETEC, el Observatorio amplió su cobertura a Centroamérica y el Caribe: Costa Rica, Cuba, El Salvador, Honduras, Nicaragua, Panamá y República Dominicana. Desde entonces son dieciséis los países en seguimiento constante.

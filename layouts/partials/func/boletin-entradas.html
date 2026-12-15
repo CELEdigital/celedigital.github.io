@@ -37,12 +37,22 @@ igual, pero el build lo dice. Nada acá puede frenar una publicación.
   {{- with (os.ReadFile .) }}{{ $matriz = print $matriz . }}{{ end -}}
 {{- end -}}
 
+{{- /* Países monitoreados (data/paises.yaml), por su grafía en castellano. Los
+       `solo_ia` quedan afuera: aparecen en la matriz de IA, no en el boletín.
+       Un país que no está en la lista se publica igual, con un aviso. */ -}}
+{{- $monitoreados := slice -}}
+{{- range site.Data.paises -}}
+  {{- if not .solo_ia }}{{ $monitoreados = $monitoreados | append .es }}{{ end -}}
+{{- end -}}
+
 {{- $salida := slice -}}
 
 {{- range $bloque := $page.Params.paises -}}
   {{- $pais := $bloque.pais | default "" -}}
   {{- if not $pais -}}
     {{- warnf "[boletín] %s: hay un bloque de país sin el campo `pais`." $page.File.Path -}}
+  {{- else if not (in $monitoreados $pais) -}}
+    {{- warnf "[boletín] %s: «%s» no está en data/paises.yaml (revisá la grafía o sumalo a la lista)." $page.File.Path $pais -}}
   {{- end -}}
 
   {{- $entradas := slice -}}

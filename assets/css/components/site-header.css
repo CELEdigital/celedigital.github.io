@@ -1,0 +1,510 @@
+/*
+ * Header del sitio. De https://www.palermo.edu/cele/ se tomaron la franja negra
+ * de contacto, los dos logos (UP + CELE) a la izquierda, la tipografía (Hind) y
+ * el comportamiento de los menús: desplegables blancos con separadores y hover
+ * gris con texto rojo. El fondo de la barra sigue siendo el rojo del sitio
+ * (var(--cele)), como antes; por eso los links de primer nivel son blancos.
+ *
+ * El marcado está en layouts/partials/header.html. Los menús, el ES/EN y la
+ * búsqueda son los de este sitio; sólo se copió el aspecto. No se copiaron los
+ * botones «Inscripción» / «Más información» (son de admisión de la UP) ni el
+ * Google Translate de la franja negra.
+ *
+ * Hind (SIL Open Font License) está autoalojada en static/fonts/, sólo el
+ * subconjunto latino, que cubre castellano e inglés.
+ */
+
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Hind-Regular-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Hind';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Hind-SemiBold-latin.woff2') format('woff2');
+}
+
+.site-header {
+  --up-red: #cb1a20;
+  --up-ink: #444;
+  --up-rule: #eee;
+  background: var(--cele);
+  font-family: 'Hind', system-ui, sans-serif;
+  border-bottom: 1px solid #ddd;
+}
+
+.header-container {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0 1.875rem;
+}
+
+/* ── Franja negra ──────────────────────────────────────────── */
+.header-topbar {
+  background: #000;
+  font-family: 'Hind', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 28px;
+}
+
+.header-topbar__inner {
+  display: flex;
+  justify-content: flex-end;
+  gap: 40px;
+}
+
+.header-topbar a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.header-topbar a:hover,
+.header-topbar a:focus-visible {
+  text-decoration: underline;
+}
+
+/* ── Barra roja: logos + menú ──────────────────────────────── */
+.header-inner {
+  display: flex;
+  align-items: center;
+  min-height: 125px;
+  /* Más aire abajo que arriba: la franja de redes ya deja espacio encima. */
+  padding: 0.75rem 0 1.5rem;
+}
+
+.site-logos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.site-logo {
+  display: block;
+  line-height: 0;
+}
+
+.site-logo img {
+  display: block;
+  height: 110px;
+  width: auto;
+}
+
+/* Las letras del logo de la UP son huecos en el cuadrado negro: sobre blanco se
+   ven blancas, pero sobre el rojo del header se verían rojas. */
+.site-logo--up img {
+  background: #fff;
+}
+
+.main-nav {
+  margin-left: auto;
+}
+
+.main-nav-list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link,
+.nav-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+/* Hover de primer nivel: el del sitio viejo, un recuadro blanco con el texto en
+   rojo. Sin subrayado (decidido). */
+.nav-link:hover,
+.nav-link:focus-visible,
+.nav-button:hover,
+.nav-button:focus-visible,
+.nav-button[aria-expanded="true"] {
+  background: #fff;
+  color: var(--cele);
+}
+
+.nav-link--wrap {
+  max-width: 9rem;
+  white-space: normal;
+  text-align: center;
+  justify-content: center;
+}
+
+/* ── Desplegables ──────────────────────────────────────────── */
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 14rem;
+  background: #fff;
+  border: 1px solid var(--up-rule);
+  border-top: 2px solid var(--up-red);
+  box-shadow: 0 13px 42px rgba(0, 0, 0, 0.11);
+  padding: 0.25rem 0;
+  display: grid;
+  z-index: 40;
+  transform-origin: top left;
+  animation: dropdown-pop 160ms ease;
+}
+
+.nav-dropdown[hidden] {
+  display: none;
+}
+
+.nav-dropdown-link {
+  display: block;
+  padding: 0.55rem 1rem;
+  color: var(--up-ink);
+  font-size: 15px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--up-rule);
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.nav-dropdown-link:last-child {
+  border-bottom: none;
+}
+
+.nav-dropdown-link:hover,
+.nav-dropdown-link:focus-visible {
+  background: #eaeaea;
+  color: var(--up-red);
+}
+
+@media (hover: hover) {
+  .nav-item--dropdown:hover > .nav-dropdown[hidden] {
+    display: grid;
+  }
+
+  .nav-item--dropdown:hover > .nav-button {
+    background: #fff;
+    color: var(--cele);
+  }
+
+  /* Puente transparente sobre el hueco, para que el hover no se corte */
+  .nav-item--dropdown > .nav-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -0.65rem;
+    left: 0;
+    right: 0;
+    height: 0.6rem;
+  }
+}
+
+@keyframes dropdown-pop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Búsqueda: lupa que despliega el campo ─────────────────── */
+.header-search-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.header-search-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.header-search-toggle:hover,
+.header-search-toggle:focus-visible,
+.header-search-toggle[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Sin JS no hay lupa: el campo se ve siempre, en línea. */
+html.no-js .header-search-toggle {
+  display: none;
+}
+
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 0.45rem 0.7rem;
+}
+
+.header-search:focus-within {
+  border-color: var(--up-ink);
+}
+
+.header-search__icon {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: #888;
+}
+
+.header-search__input {
+  flex: 1;
+  min-width: 0;
+  width: 16rem;
+  border: none;
+  padding: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  color: #222;
+  outline: none;
+}
+
+.header-search__input::placeholder {
+  color: #999;
+}
+
+/* Con JS, el campo es un panel debajo de la lupa, alineado a la derecha. */
+html.js .nav-item--search .header-search {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 40;
+  box-shadow: 0 13px 42px rgba(0, 0, 0, 0.11);
+  border-top: 2px solid var(--up-red);
+}
+
+html.js .nav-item--search-open .header-search {
+  display: flex;
+}
+
+/* ── ES / EN ───────────────────────────────────────────────── */
+.nav-item--lang {
+  margin-left: 0.5rem;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.lang-toggle-item {
+  display: block;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.lang-toggle-item:hover,
+.lang-toggle-item:focus-visible {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.lang-toggle-item--active {
+  background: #fff;
+  border-color: #fff;
+  color: var(--cele);
+  cursor: default;
+}
+
+/* ── Hamburguesa y panel lateral (pantallas chicas) ────────── */
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  padding: 0.4rem 0.5rem;
+  cursor: pointer;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 1.4rem;
+  height: 2px;
+  background: #fff;
+  margin: 0.25rem 0;
+}
+
+.nav-close {
+  display: none;
+}
+
+/* Escritorio angosto: como la UP, el menú se achica antes de colapsar. */
+@media (max-width: 1360px) {
+  .site-logo img { height: 92px; }
+  .nav-link, .nav-button { font-size: 16px; padding: 0.5rem 0.6rem; }
+  .nav-link--wrap { max-width: 7.5rem; }
+}
+
+@media (max-width: 1070px) {
+  .header-topbar { display: none; }
+
+  .header-container { padding: 0 1rem; }
+
+  .header-inner { min-height: 80px; padding: 0.5rem 0 1rem; }
+
+  .site-logo img { height: 62px; }
+
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .main-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 33vw;
+    min-width: 260px;
+    max-width: 360px;
+    background: #fff;
+    padding: 4.5rem 1.25rem 1.5rem;
+    border-left: 1px solid var(--up-rule);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.12);
+    display: none;
+    z-index: 30;
+    overflow-y: auto;
+  }
+
+  .main-nav--open { display: block; }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 25;
+  }
+
+  .nav-close {
+    display: inline-flex;
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    border: none;
+    background: transparent;
+    color: var(--up-ink);
+    font-size: 1.75rem;
+    cursor: pointer;
+  }
+
+  .main-nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-item {
+    border-bottom: 1px solid var(--up-rule);
+  }
+
+  /* El panel lateral es blanco, como el menú móvil de la UP: adentro el texto
+     vuelve a gris y el hover a rojo. */
+  .nav-link,
+  .nav-button {
+    width: 100%;
+    font-size: 18px;
+    padding: 0.75rem 0.25rem;
+    color: var(--up-ink);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-button:hover,
+  .nav-button:focus-visible,
+  .nav-button[aria-expanded="true"],
+  .nav-item--dropdown:hover > .nav-button {
+    color: var(--up-red);
+    text-decoration: none;
+  }
+
+  .lang-toggle-item {
+    border-color: #ccc;
+    color: var(--up-ink);
+  }
+
+  .lang-toggle-item:hover,
+  .lang-toggle-item:focus-visible {
+    border-color: var(--up-red);
+    color: var(--up-red);
+    background: transparent;
+  }
+
+  .lang-toggle-item--active {
+    background: var(--up-ink);
+    border-color: var(--up-ink);
+    color: #fff;
+  }
+
+  .nav-link--wrap {
+    max-width: none;
+    text-align: left;
+    justify-content: flex-start;
+  }
+
+  .nav-dropdown {
+    position: static;
+    min-width: 0;
+    border: none;
+    box-shadow: none;
+    padding: 0 0 0.5rem;
+    animation: none;
+  }
+
+  .nav-dropdown-link {
+    border-bottom: none;
+    padding: 0.4rem 1rem;
+  }
+
+  /* En el panel no hay lupa: el campo va siempre a la vista. */
+  .header-search-toggle { display: none; }
+
+  html.js .nav-item--search .header-search {
+    display: flex;
+    position: static;
+    box-shadow: none;
+    border-top: 1px solid #ddd;
+    margin: 0.75rem 0;
+  }
+
+  .header-search__input { width: auto; }
+
+  .nav-item--lang {
+    margin: 0.75rem 0 0;
+    border-bottom: none;
+  }
+}

@@ -5,6 +5,14 @@ defaultContentLanguage = "es"
 defaultContentLanguageInSubdir = true
 enableRobotsTXT = true
 
+# Datos de contacto de la franja negra del header (estilo palermo.edu/cele).
+# `contact_phone_tel` es el número para el link tel: (sin espacios ni interno).
+[params]
+  contact_email = "cele@palermo.edu"
+  contact_phone = "(54 11) 5199-4500 ext. 1213"
+  contact_phone_tel = "+541151994500"
+  up_url = "https://www.palermo.edu/"
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
@@ -80,7 +88,7 @@ enableRobotsTXT = true
         weight = 17
 
       [[languages.es.menu.main]]
-        name = "temas"
+        name = "Temas"
         url = "/temas/"
         identifier = "temas"
         weight = 2
@@ -110,7 +118,7 @@ enableRobotsTXT = true
         weight = 24
 
       [[languages.es.menu.main]]
-        name = "región"
+        name = "Región"
         url = "/region/"
         identifier = "region"
         weight = 3
@@ -134,17 +142,17 @@ enableRobotsTXT = true
         weight = 33
 
       [[languages.es.menu.main]]
-        name = "publicaciones"
+        name = "Publicaciones"
         url = "/publicaciones/"
         weight = 4
 
       [[languages.es.menu.main]]
-        name = "observatorio legislativo"
+        name = "Observatorio legislativo"
         url = "/observatorio-legislativo/"
         weight = 5
 
       [[languages.es.menu.main]]
-        name = "taller"
+        name = "Taller"
         url = "/taller/"
         weight = 6
 

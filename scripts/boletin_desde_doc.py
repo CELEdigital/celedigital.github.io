@@ -38,6 +38,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 ETIQUETAS_YAML = RAIZ / "data" / "etiquetas.yaml"
+PAISES_YAML = RAIZ / "data" / "paises.yaml"
 CSV_MATRIZ = [
     (RAIZ / "static" / "data" / "proyectos_clean.csv", "N° de expediente"),
     (RAIZ / "static" / "data" / "leyes_clean.csv", "N° de ley"),
@@ -49,22 +50,9 @@ MESES = [
     "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
 ]
 
-# El conjunto está cerrado: son los nueve países de la matriz. Un encabezado de
-# nivel 2 que no esté acá no abre un bloque de país (es el caso de «TEXTO
-# EDITORIAL DE APERTURA», que también es un H2 en el documento).
-PAISES = {
-    "ARGENTINA": "Argentina",
-    "BRASIL": "Brasil",
-    "CHILE": "Chile",
-    "COLOMBIA": "Colombia",
-    "ECUADOR": "Ecuador",
-    "GUATEMALA": "Guatemala",
-    "MEXICO": "México",
-    "MÉXICO": "México",
-    "PARAGUAY": "Paraguay",
-    "PERU": "Perú",
-    "PERÚ": "Perú",
-}
+# Los países salen de data/paises.yaml (ver `leer_paises`). Un encabezado de
+# nivel 2 que no sea uno de ellos no abre un bloque de país (es el caso de
+# «TEXTO EDITORIAL DE APERTURA», que también es un H2 en el documento).
 
 # Cómo empieza el bullet según el acto. El documento lo dice en el verbo y no en
 # una etiqueta aparte, así que se deduce de ahí.
@@ -109,8 +97,9 @@ RE_EXP_CITADO = re.compile(
     r"(?:ley(?:\s+n)?|decreto|resolucion|sentencia|acuerdo|ordenanza|pl|pec|pdl)"
     r"\b.*\d"
 )
-# Chile y Colombia a veces enlazan el número pelado («16962-01»).
-RE_EXP_PELADO = re.compile(r"^\d[\d.\-/]*\d$")
+# Chile y Colombia a veces enlazan el número pelado («16962-01»); Paraguay, con
+# la letra de la cámara adelante («S-2604318», «D-2610036»).
+RE_EXP_PELADO = re.compile(r"^(?:[sd]-)?\d[\d.\-/]*\d$")
 
 RE_LINK = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 
@@ -158,6 +147,37 @@ def leer_etiquetas() -> dict[str, str]:
     return mapa
 
 
+def leer_paises() -> dict[str, str]:
+    """{nombre plegado: nombre canónico} a partir de data/paises.yaml.
+
+    Mismo parseo a mano que `leer_etiquetas`. Se dejan afuera los `solo_ia`:
+    pueden aparecer en la matriz de IA, pero no se siguen en el boletín.
+    """
+    if not PAISES_YAML.exists():
+        raise Aviso(f"No encuentro {PAISES_YAML}")
+
+    bloques: list[dict[str, str]] = []
+    for linea in PAISES_YAML.read_text(encoding="utf-8").splitlines():
+        if not linea.strip() or linea.lstrip().startswith("#"):
+            continue
+        if not linea.startswith(" "):
+            bloques.append({})
+        elif bloques:
+            clave, _, valor = linea.strip().partition(":")
+            bloques[-1][clave.strip()] = valor.strip()
+
+    mapa: dict[str, str] = {}
+    for b in bloques:
+        if b.get("solo_ia") == "true" or not b.get("es"):
+            continue
+        for nombre in (b["es"], b.get("en", "")):
+            if nombre:
+                mapa[plegar(nombre)] = b["es"]
+    if not mapa:
+        raise Aviso(f"{PAISES_YAML} no tiene ningún país.")
+    return mapa
+
+
 def leer_matriz() -> list[str]:
     """Todos los números de expediente de los CSV, tal como están escritos."""
     expedientes: list[str] = []
@@ -178,12 +198,15 @@ def leer_matriz() -> list[str]:
 def limpiar(linea: str) -> str:
     """Deshace lo que agrega la exportación de Google Docs.
 
-    El export escapa signos que en Markdown no significan nada (`\\!`, `\\-`),
+    El export escapa signos que en Markdown no significan nada (`\\!`, `\\-`, `\\|`),
     mete líneas con dos espacios como separador de párrafo, y a veces rompe un
     emoji dejando un byte suelto (la `ð` del calendario).
     """
     linea = linea.replace("\u00a0", " ")
-    linea = re.sub(r"\\([!\-.*_()\[\]])", r"\1", linea)
+    # Los enlaces subrayados llegan como `[<u>texto</u>](…)`; con el <u> adentro
+    # el texto del enlace no se reconoce como expediente.
+    linea = re.sub(r"</?u>", "", linea)
+    linea = re.sub(r"\\([!\-.*_()\[\]|])", r"\1", linea)
     linea = re.sub(r"^[ðï¸\ufe0f\u200d]+\s*", "", linea)
     return linea.rstrip()
 
@@ -192,7 +215,7 @@ def sin_enfasis(texto: str) -> str:
     """Saca la negrita/cursiva del texto de un encabezado.
 
     Google Docs exporta los títulos con su formato adentro (`## **ARGENTINA**`),
-    así que el nombre del país nunca coincidía con la tabla `PAISES` y el script
+    así que el nombre del país nunca coincidía con la lista de países y el script
     cortaba diciendo que no había secciones de país.
     """
     texto = texto.strip()
@@ -203,7 +226,9 @@ def sin_enfasis(texto: str) -> str:
         texto = m.group(2).strip()
 
 
-def partir_secciones(lineas: list[str]) -> tuple[list[str], list[tuple[str, list[str]]], list[str]]:
+def partir_secciones(
+    lineas: list[str], conocidos: dict[str, str], reportes: list[str]
+) -> tuple[list[str], list[tuple[str, list[str]]], list[str]]:
     """Devuelve (editorial, [(país, líneas)], seguimiento)."""
     editorial: list[str] = []
     paises: list[tuple[str, list[str]]] = []
@@ -231,10 +256,8 @@ def partir_secciones(lineas: list[str]) -> tuple[list[str], list[tuple[str, list
 
         if h2:
             nombre = sin_enfasis(h2.group(1))
-            clave = plegar(nombre).upper()
-            clave_directa = nombre.strip().upper()
-            if clave_directa in PAISES or clave.upper() in PAISES:
-                pais = PAISES.get(clave_directa) or PAISES[clave.upper()]
+            pais = conocidos.get(plegar(nombre))
+            if pais:
                 actual = []
                 paises.append((pais, actual))
                 modo = "pais"
@@ -247,6 +270,16 @@ def partir_secciones(lineas: list[str]) -> tuple[list[str], list[tuple[str, list
                 continue
             if modo == "seguimiento":
                 modo = "notas"
+            elif modo == "pais":
+                # Un H2 entre países que no es un país conocido: antes sus
+                # bullets se pegaban en silencio al país anterior (pasó con
+                # Cuba, Panamá y República Dominicana en noviembre de 2026).
+                reportes.append(
+                    f"el encabezado «{nombre}», entre los países, no es ninguno de "
+                    "data/paises.yaml: dejé afuera lo que viene debajo. Si es un país "
+                    "nuevo, sumalo ahí."
+                )
+                actual = None
             continue
 
         if modo == "editorial":
@@ -660,8 +693,10 @@ def main() -> int:
         print("  aviso: no pude leer los CSV de la matriz; los expedientes van sin normalizar.",
               file=sys.stderr)
 
+    conocidos = leer_paises()
+    reportes: list[str] = []
     lineas = args.entrada.read_text(encoding="utf-8").splitlines()
-    editorial, crudos, seguimiento = partir_secciones(lineas)
+    editorial, crudos, seguimiento = partir_secciones(lineas, conocidos, reportes)
 
     if not crudos:
         raise Aviso(
@@ -670,7 +705,6 @@ def main() -> int:
         )
 
     anio = int(args.mes[:4])
-    reportes: list[str] = []
     paises = [
         (pais, parsear_entradas(lineas_pais, pais, anio, vocabulario, matriz, reportes))
         for pais, lineas_pais in crudos

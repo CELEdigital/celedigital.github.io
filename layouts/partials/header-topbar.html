@@ -1,0 +1,13 @@
+{{- /* Franja negra de contacto, como la de palermo.edu/cele. Va arriba de todo,
+       antes de la franja de redes (baseof.html). Estilos en
+       assets/css/components/site-header.css. */ -}}
+{{- with .Site.Params.contact_email }}
+<div class="header-topbar">
+  <div class="header-container header-topbar__inner">
+    <a href="mailto:{{ . }}">{{ . }}</a>
+    {{- with $.Site.Params.contact_phone }}
+    <a href="tel:{{ $.Site.Params.contact_phone_tel | default . }}">{{ . }}</a>
+    {{- end }}
+  </div>
+</div>
+{{- end }}

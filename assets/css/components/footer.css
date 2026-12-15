@@ -1,115 +1,209 @@
-/* ── Site Footer ──────────────────────────────────────────── */
+/*
+ * Footer: réplica del de https://www.palermo.edu/cele/ (#footer.dark).
+ * Medidas tomadas del original: contenedor de 1170px, fondo #333 con filete
+ * superior de 5px rgba(0,0,0,.2), 80px de aire arriba y abajo, Hind 14px #ccc,
+ * títulos de 18px en mayúsculas #ddd. Franja inferior rgba(0,0,0,.2) con 40px
+ * de aire; textos legales rgba(255,255,255,.25) y links azules #4862a3.
+ * Los íconos de redes son pares de PNG de 54x55 (gris y blanco) dentro de una
+ * caja de 56px con overflow oculto: el hover sube el par y muestra el blanco,
+ * como en el original. Marcado en layouts/partials/footer.html.
+ */
 
 .site-footer {
-  background: #2b2b2b;
-  color: #ccc;
   margin-top: 4rem;
   width: 100%;
+  background: #333;
+  border-top: 5px solid rgba(0, 0, 0, 0.2);
+  color: #ccc;
+  font-family: 'Hind', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
-.site-footer__inner {
-  max-width: 90rem;
-  margin: 0 auto;
-  padding: 3rem 2rem 2rem;
-  display: flex;
-  align-items: center;
-  gap: 3rem;
-}
-
-/* ── Text columns ─────────────────────────────────────────── */
-.site-footer__cols {
-  display: flex;
-  gap: 3rem;
-  flex: 1;
-}
-
-.site-footer__col {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  min-width: 0;
-}
-
-.site-footer__col-title {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-  margin: 0 0 0.5rem;
-}
-
-.site-footer__col-body {
-  font-size: 0.88rem;
-  line-height: 1.6;
-  margin: 0;
-  color: #aaa;
-}
-
-.site-footer__col-link {
-  font-size: 0.82rem;
-  color: #8aa4c8;
+.site-footer a {
+  color: #ccc;
   text-decoration: none;
-  transition: color 150ms;
 }
 
-.site-footer__col-link:hover {
+.site-footer a:hover,
+.site-footer a:focus-visible {
   color: #fff;
-  text-decoration: underline;
 }
 
-/* ── UP logo ──────────────────────────────────────────────── */
-.site-footer__logo {
-  flex-shrink: 0;
+/* ── Bloque de columnas ───────────────────────────────────── */
+.up-footer__wrap {
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 80px 15px;
+}
+
+.up-footer__cols {
+  display: grid;
+  grid-template-columns: 242fr 242fr 242fr 349fr;
+  column-gap: 31px;
+  row-gap: 40px;
+}
+
+.up-footer__col p {
+  margin: 0 0 8px;
+  line-height: 19.6px;
+}
+
+.up-footer__title {
+  margin: 0 0 5px;
+  color: #ddd;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 23.4px;
+  text-transform: uppercase;
+}
+
+.up-footer__icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 3px;
+  vertical-align: -2px;
+}
+
+.up-footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.up-footer__links li {
+  padding: 4px;
+  line-height: 21px;
+}
+
+.up-footer__links a {
+  position: relative;
+  padding-left: 12px;
+}
+
+/* La flechita de los links del original (una imagen de fondo de Canvas). */
+.up-footer__links a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-60%) rotate(-45deg);
+}
+
+.up-footer__button {
+  display: block;
+  margin-top: 12px;
+  padding: 0 1rem;
+  background: #4862a3;
+  border-bottom: 3px solid rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 40px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background 0.2s ease;
+}
+
+.up-footer__button:hover,
+.up-footer__button:focus-visible {
+  background: #3c5591;
+}
+
+/* ── Franja inferior ──────────────────────────────────────── */
+.up-footer__bottom {
+  background: rgba(0, 0, 0, 0.2);
+  color: rgba(255, 255, 255, 0.25);
+  line-height: 25.2px;
+  padding: 40px 0;
+}
+
+.up-footer__bottom-inner {
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 0 15px;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
 }
 
-.site-footer__logo-img {
-  width: 130px;
+.up-footer__legal {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.up-footer__afip img {
+  display: block;
+  width: 40px;
   height: auto;
 }
 
-/* ── Bottom bar ───────────────────────────────────────────── */
-.site-footer__bottom {
-  border-top: 1px solid #3d3d3d;
-  padding: 1rem 2rem;
-  max-width: 90rem;
-  margin: 0 auto;
+.up-footer__legal-links a {
+  color: #4862a3;
 }
 
-.site-footer__copy {
-  font-size: 0.78rem;
-  color: #666;
-  margin: 0;
+.up-footer__legal-links a:hover,
+.up-footer__legal-links a:focus-visible {
+  color: #6f86c4;
 }
 
-/* ── Responsive ───────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .site-footer__inner {
+.up-footer__rights {
+  font-size: 12px;
+}
+
+.up-footer__consumer a {
+  color: #ccc;
+}
+
+.up-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.up-footer__social-icon {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin-left: 10px;
+  overflow: hidden;
+}
+
+.up-footer__social-icon img {
+  display: block;
+  width: 54px;
+  height: 55px;
+  transition: transform 0.3s ease;
+}
+
+.up-footer__social-icon:hover img,
+.up-footer__social-icon:focus-visible img {
+  transform: translateY(-55px);
+}
+
+/* ── Pantallas chicas ─────────────────────────────────────── */
+@media (max-width: 991px) {
+  .up-footer__wrap { padding: 50px 15px; }
+  .up-footer__cols { grid-template-columns: 1fr 1fr; }
+  .up-footer__bottom-inner {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 2rem;
-    padding: 2rem 1.25rem 1.5rem;
+    align-items: center;
+    text-align: center;
   }
+  .up-footer__legal { flex-direction: column; }
+  .up-footer__social { justify-content: center; }
+  .up-footer__social-icon { margin: 0 5px; }
+}
 
-  .site-footer__cols {
-    flex-direction: column;
-    gap: 1.75rem;
-    width: 100%;
-  }
-
-  .site-footer__logo {
-    justify-content: flex-start;
-  }
-
-  .site-footer__logo-img {
-    width: 100px;
-  }
-
-  .site-footer__bottom {
-    padding: 0.75rem 1.25rem;
-  }
+@media (max-width: 575px) {
+  .up-footer__cols { grid-template-columns: 1fr; }
 }

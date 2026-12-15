@@ -1,0 +1,75 @@
+# Países que monitorea el Observatorio Legislativo.
+#
+# Es la lista única: la leen scripts/actualizar_observatorio.py (normaliza la
+# columna «País» de los CSV y reporta los nombres que no están acá),
+# scripts/boletin_desde_doc.py (reconoce los encabezados de país del documento
+# del boletín) y layouts/partials/func/boletin-entradas.html (avisa en el build
+# si un boletín usa un país que no está acá).
+#
+# `es` es la grafía canónica: tiene que ser exactamente la de la planilla,
+# porque los gráficos y el filtro de las tablas comparan strings. Variantes de
+# mayúsculas, tildes o espacios («Panama», «REPUBLICA DOMINICANA») las corrige
+# el script; cualquier otra cosa la reporta.
+#
+# `solo_ia: true` = país que puede aparecer en ai_clean.csv pero que no se
+# monitorea en proyectos/leyes ni en los boletines.
+#
+# Para sumar un país: agregarlo acá Y en el `select` de país de
+# static/admin/config.yml (el CMS no puede leer este archivo).
+#
+# Originales (2017-2018) más Centroamérica y el Caribe, con IPANDETEC, desde
+# noviembre de 2026.
+
+argentina:
+  es: Argentina
+  en: Argentina
+brasil:
+  es: Brasil
+  en: Brazil
+chile:
+  es: Chile
+  en: Chile
+colombia:
+  es: Colombia
+  en: Colombia
+costa-rica:
+  es: Costa Rica
+  en: Costa Rica
+cuba:
+  es: Cuba
+  en: Cuba
+ecuador:
+  es: Ecuador
+  en: Ecuador
+el-salvador:
+  es: El Salvador
+  en: El Salvador
+guatemala:
+  es: Guatemala
+  en: Guatemala
+honduras:
+  es: Honduras
+  en: Honduras
+mexico:
+  es: México
+  en: Mexico
+nicaragua:
+  es: Nicaragua
+  en: Nicaragua
+panama:
+  es: Panamá
+  en: Panama
+paraguay:
+  es: Paraguay
+  en: Paraguay
+peru:
+  es: Perú
+  en: Peru
+republica-dominicana:
+  es: República Dominicana
+  en: Dominican Republic
+
+bolivia:
+  es: Bolivia
+  en: Bolivia
+  solo_ia: true

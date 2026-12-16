@@ -519,12 +519,14 @@ rojo del sitio** (`var(--cele)`), a pedido. Los menús son los de este sitio.
   email y teléfono, que salen de `[params]` en `config.toml` (`contact_email`,
   `contact_phone`, `contact_phone_tel`). Debajo de 1070px no se muestra, como en la
   UP.
-- **Logos**: `static/img/logo_up.svg` (enlaza a `up_url`) y, al lado, el logo
-  actual del CELE (`params.logo` = `img/logo_cele.svg`). **No** el
-  `logo-cele-v26.jpg` de la página de la UP. Las letras del SVG de la UP son
-  **huecos**: sobre rojo se verían rojas, por eso `.site-logo--up img` lleva fondo
-  blanco. El logo del CELE es blanco sobre rojo, así que se funde con el header,
-  como antes. Alto: 110px, 92px en escritorio angosto y 62px en móvil; el header deja más padding abajo (1,5rem) que arriba.
+- **Logos**: `static/img/logo_up_filete.png` (enlaza a `up_url`) y, al lado, el
+  logo actual del CELE (`params.logo` = `img/logo_cele.svg`). El de la UP es una
+  copia a 330px de `static/logos/logo-UP-con-filete.png` (el original pesa 500 KB
+  y mide 5686px): cuadrado negro con filete blanco, opaco. Si cambia el original,
+  regenerar con `sips -Z 330`. Se dejó de usar el SVG `logo_up.svg` porque no tiene
+  filete: el cuadrado negro llega al borde y sobre rojo no se ve ningún marco.
+  Cada `.site-logo` lleva `padding: 8px`. Alto: 110px, 92px en escritorio angosto
+  y 62px en móvil; el header deja más padding abajo (1,5rem) que arriba.
 - **Menú de primer nivel**: Hind, blanco, sin mayúsculas. El hover es **el del
   sitio viejo**: recuadro blanco con texto rojo (`var(--cele)`), también en el ítem
   abierto. **Sin subrayado**, decidido (se probó y se descartó). Como ya

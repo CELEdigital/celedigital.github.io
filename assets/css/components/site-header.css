@@ -85,9 +85,16 @@
   flex-shrink: 0;
 }
 
+/* Aire alrededor de cada logo, para que no queden pegados entre sí ni al borde. */
 .site-logo {
   display: block;
   line-height: 0;
+  padding: 8px;
+}
+
+/* Más margen a la izquierda del logo de la UP, que es el primero de la fila. */
+.site-logo--up {
+  margin-left: 16px;
 }
 
 .site-logo img {
@@ -96,11 +103,12 @@
   width: auto;
 }
 
-/* Las letras del logo de la UP son huecos en el cuadrado negro: sobre blanco se
-   ven blancas, pero sobre el rojo del header se verían rojas. */
-.site-logo--up img {
-  background: #fff;
-}
+/* El logo del CELE va más grande que el de la UP. */
+.site-logo--cele img { height: 130px; }
+
+/* El logo de la UP es logo_up_filete.png: copia a 330px de
+   static/logos/logo-UP-con-filete.png (cuadrado negro con filete blanco, sin
+   transparencia), así que no necesita fondo propio. */
 
 .main-nav {
   margin-left: auto;
@@ -365,6 +373,7 @@ html.js .nav-item--search-open .header-search {
 /* Escritorio angosto: como la UP, el menú se achica antes de colapsar. */
 @media (max-width: 1360px) {
   .site-logo img { height: 92px; }
+  .site-logo--cele img { height: 110px; }
   .nav-link, .nav-button { font-size: 16px; padding: 0.5rem 0.6rem; }
   .nav-link--wrap { max-width: 7.5rem; }
 }
@@ -377,6 +386,7 @@ html.js .nav-item--search-open .header-search {
   .header-inner { min-height: 80px; padding: 0.5rem 0 1rem; }
 
   .site-logo img { height: 62px; }
+  .site-logo--cele img { height: 74px; }
 
   .nav-toggle {
     display: inline-flex;
